@@ -23,43 +23,33 @@ This is an independently developed proposal on a fork of the existing site. Do n
 
 ## Information architecture
 
-Plan for these interconnected sections. They may be implemented incrementally rather than all at once.
+The public site currently has a fund homepage and a three-page Corrigibility Research Atlas.
 
-### 1. Research Library
+### 1. Overview
 
-A curated, searchable collection of papers, posts, reports, and other substantive resources.
+Introduces a working definition of corrigibility, situates corrigibility within AI alignment, and shows how contemporary AI developers discuss the property.
 
-Each entry should ideally have: stable ID, title, author(s), publication date (when known), original URL, type, short neutral summary, topic tags, difficulty or prerequisite notes (when justified), and links to relevant agendas and problems.
+### 2. Research Timeline
 
-### 2. Research Agendas
+Presents a selective, proportionally spaced chronology of corrigibility research. Timeline milestones are stored as structured data in `assets/atlas.js` and rendered as an accessible vertical timeline.
 
-Explain major approaches to corrigibility and related alignment work. Each agenda should describe its motivation, central thesis, proposed mechanism, assumptions, representative sources, criticisms, limitations, and relationships to other agendas. Avoid suggesting the field has a settled taxonomy.
+Each milestone should have a publication date, title, author(s), original URL, neutral summary, relevance to corrigibility, classification, and research phase. Use original publication dates where possible.
 
-### 3. Open Problems
+### 3. Start Contributing
 
-Describe questions that remain unresolved. Each problem should have a clear statement, motivation, relevant prior attempts, known partial results or objections, and linked sources. Distinguish genuinely open questions from questions merely unaddressed in the site's bibliography. Avoid claiming a problem is solved or unsolved without evidence.
+Explains three broad stages of corrigibility research—definition, instantiation, and verification—and illustrates how machine learning, mathematics, philosophy, and interdisciplinary work can contribute across them.
 
-### 4. People and Organizations
+### 4. Fund Homepage
 
-Document publicly verifiable research contributions and affiliations, with source links and dates where useful. Do not infer affiliations, endorsements, collaborations, or current employment. Include only appropriate public professional information.
-
-### 5. Field Map
-
-Eventually show relationships among publications, agendas, problems, people, and organizations. Prefer an understandable, accessible text/list alternative before adding an interactive graph. Relationship edges must have a defined type and supporting rationale or source.
-
-### 6. Learning Paths
-
-Provide curated routes through the library for different backgrounds (e.g., introductory, formal agent foundations, learning-theoretic, empirical). A learning path should explain why each reading is included and what it prepares the reader to understand.
+Preserves the Corrigibility Research Fund's grant, prize, contact, and organizational information. Atlas additions must not disrupt or imply endorsement by the fund.
 
 ## Suggested implementation order
 
 1. Inspect the existing repository and document its structure and deployment assumptions.
 2. Preserve the current site's working pages and fund-related information.
-3. Add a basic Research Library with a small, verified seed dataset.
-4. Add Research Agendas and Open Problems using shared structured data.
-5. Add navigation, search, and topic filters as justified by actual content.
-6. Add People and Organizations and Learning Paths.
-7. Add relationship browsing, then consider a visual field map.
+3. Keep the Overview, Research Timeline, and Start Contributing pages accurate and internally consistent.
+4. Add or revise timeline milestones using verified primary sources and the existing structured data model.
+5. Introduce new pages only when there is enough sourced content to justify them and the user explicitly requests them.
 
 These are priorities, not authorization to implement every feature in one change. Implement only the scope requested in the current task.
 
@@ -119,4 +109,4 @@ A feature is complete when it works in local preview, uses verifiable sources fo
 
 ## Current direction
 
-The long-term vision is a **Corrigibility Research Atlas**, not merely a bibliography. The near-term priority is a credible, structured Research Library linked to Research Agendas and Open Problems. People/organizations, learning paths, and a visual relationship map can follow after the underlying content model proves useful.
+The current priority is a concise, credible **Corrigibility Research Atlas** comprising an overview, a research timeline, and guidance for prospective contributors. Keep it selective rather than exhaustive, and expand the information architecture only when new sections have a clear purpose and adequately sourced content.

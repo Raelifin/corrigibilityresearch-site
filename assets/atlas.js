@@ -187,11 +187,8 @@ const timelineMilestones = [
 
 const timelineTrack = document.querySelector("[data-timeline-track]");
 const timelineViewport = document.querySelector("[data-timeline-viewport]");
-const timelineWindow = document.querySelector("[data-timeline-window]");
-const timelinePrevious = document.querySelector("[data-timeline-previous]");
-const timelineNext = document.querySelector("[data-timeline-next]");
 
-if (timelineTrack && timelineViewport && timelinePrevious && timelineNext) {
+if (timelineTrack && timelineViewport) {
   const timelineStartYear = 2008;
   const timelineEndYear = 2027;
   const orderedTimelineMilestones = [...timelineMilestones].sort((a, b) => a.date.localeCompare(b.date));
@@ -209,10 +206,6 @@ if (timelineTrack && timelineViewport && timelinePrevious && timelineNext) {
     {number: 3, label: "Identifying limitations"},
     {number: 4, label: "General corrigibility"}
   ];
-  const milestonesPerDate = orderedTimelineMilestones.reduce((counts, milestone) => {
-    counts.set(milestone.date, (counts.get(milestone.date) || 0) + 1);
-    return counts;
-  }, new Map());
   const milestonesSeenPerDate = new Map();
   const timelineLabelLanes = [];
   const axis = document.createElement("div");
@@ -256,19 +249,15 @@ if (timelineTrack && timelineViewport && timelinePrevious && timelineNext) {
     const label = document.createElement("span");
 
     item.className = `timeline-milestone phase-${milestone.phase}`;
-    const sameDateCount = milestonesPerDate.get(milestone.date) || 1;
     const sameDateIndex = milestonesSeenPerDate.get(milestone.date) || 0;
     const timelinePosition = timelinePositionForDate(milestone.date);
     milestonesSeenPerDate.set(milestone.date, sameDateIndex + 1);
     item.style.setProperty("--timeline-offset", timelinePosition);
     item.style.setProperty("--timeline-date-index", sameDateIndex);
-    item.style.setProperty("--timeline-date-count", sameDateCount);
     let labelLane = timelineLabelLanes.findIndex(lastPosition => timelinePosition - lastPosition >= 0.8);
     if (labelLane === -1) labelLane = timelineLabelLanes.length;
     timelineLabelLanes[labelLane] = timelinePosition;
     item.style.setProperty("--timeline-label-lane", labelLane);
-    if (timelinePosition < 1) item.classList.add("is-near-start");
-    if (timelinePosition > timelineEndYear - timelineStartYear - 2) item.classList.add("is-near-end");
     marker.className = "timeline-marker";
     marker.type = "button";
     const displayDate = formatTimelineDate(milestone.date);
@@ -335,26 +324,5 @@ if (timelineTrack && timelineViewport && timelinePrevious && timelineNext) {
     });
   }
 
-  const updateTimelineControls = () => {
-    const end = timelineViewport.scrollWidth - timelineViewport.clientWidth;
-    const atStart = timelineViewport.scrollLeft <= 1;
-    const atEnd = timelineViewport.scrollLeft >= end - 1;
-    timelinePrevious.disabled = atStart;
-    timelineNext.disabled = atEnd;
-    timelineWindow?.classList.toggle("is-at-start", atStart);
-    timelineWindow?.classList.toggle("is-at-end", atEnd);
-  };
-
-  const scrollTimeline = direction => {
-    const distance = timelineViewport.clientWidth * 0.78;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    timelineViewport.scrollBy({left: distance * direction, behavior: reduceMotion ? "auto" : "smooth"});
-  };
-
-  timelinePrevious.addEventListener("click", () => scrollTimeline(-1));
-  timelineNext.addEventListener("click", () => scrollTimeline(1));
-  timelineViewport.addEventListener("scroll", updateTimelineControls, {passive: true});
-  window.addEventListener("resize", updateTimelineControls);
-  updateTimelineControls();
 }
 
