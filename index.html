@@ -104,6 +104,38 @@
     max-width: 36rem;
   }
 
+  .atlas-banner {
+    display: block;
+    margin-top: 2rem;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--pen-red);
+    background: #F6F3EE;
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .atlas-banner:hover {
+    border-color: var(--pen-red);
+    background: #F9F1EF;
+  }
+  .atlas-banner .label {
+    display: block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .atlas-banner .description {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .atlas-banner + .lede { margin-top: 1.5rem; }
+
   p + p { margin-top: 1rem; }
 
   a {
@@ -190,7 +222,6 @@
     display: block;
     margin-bottom: 0.35rem;
   }
-
   /* ---------- log ---------- */
   .log {
     margin-top: 3.5rem;
@@ -249,6 +280,11 @@
 
   <main>
     <h1 aria-label="Funding research on AI systems that help us notice and correct our mistakes.">Funding research on AI systems that help us <del>get everything right the first time</del> <ins>notice and correct our&nbsp;mistakes</ins>.</h1>
+
+    <a class="atlas-banner" href="atlas/">
+      <span class="label">Corrigibility Research Atlas</span>
+      <span class="description">Explore an introduction to the field, its research history, and ways to contribute.</span>
+    </a>
 
     <p class="lede">The Corrigibility Research Fund awards grants and prizes for research that advances our understanding of AI corrigibility. In 2026 the fund is disbursing at least $200,000, split roughly evenly between the two.</p>
 
