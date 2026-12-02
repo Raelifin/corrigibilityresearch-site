@@ -1,8 +1,8 @@
 /* ==========================================================================
    corrigibilityresearch.org: one stylesheet for every page.
 
-   Mobile-first. All text sits in a single reading column (--measure, about
-   65–75 characters of body text). Only figures and the research timeline
+   Mobile-first. All text sits in a single reading column (--measure, the
+   original fund page's 38rem). Only figures and the research timeline
    (elements with .wide) may grow beyond it, and only on large screens.
 
    Type: Spectral (serif) for reading, IBM Plex Mono for labels/metadata.
@@ -28,11 +28,11 @@
   --wash: #f6f3ee;
   --tint: #f9f1ef;
 
-  --measure: 31.5rem;  /* ≈ 70 characters of 17px Spectral */
+  --measure: 38rem;  /* the original fund page's text width */
   --wide: 62rem;     /* figures and the timeline, large screens only */
   --gutter: 1rem;
-  --measure-em: 31.5em; /* same character count for smaller text */
-  --measure-italic: 29em; /* italic sets narrower */
+  --measure-em: 38em; /* same character count for smaller text */
+  --measure-italic: 35em; /* italic sets narrower */
 
   --serif: "Spectral", Georgia, serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
