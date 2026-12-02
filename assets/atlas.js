@@ -211,7 +211,7 @@ if (timelineTrack && timelineViewport) {
   const axis = document.createElement("div");
   const phases = document.createElement("ul");
 
-  phases.className = "timeline-phase-legend";
+  phases.className = "timeline-phase-legend wide";
   phases.setAttribute("aria-label", "Research phases");
   for (const phase of timelinePhases) {
     const phaseItem = document.createElement("li");
