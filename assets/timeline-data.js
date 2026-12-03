@@ -6,11 +6,14 @@
 //                   published
 //   date            "YYYY-MM", original publication date
 //   title, authors, href (link to the original source)
+//   label           optional shorter or disambiguated title for the timeline
 //   publication     optional venue or format line
 //   summary         neutral, site-authored summary of the work
 //   relevance       site-authored note on its relevance to corrigibility
 //   classification  short label, e.g. "Formal result"
-//   phase           1-4, see timelinePhases in assets/timeline.js
+//   phase           1-4, sets the colour: 1 identifying the problem,
+//                   2 technical solutions, 3 identifying limitations,
+//                   4 general corrigibility
 
 const timelineMilestones = [
   {
@@ -37,6 +40,7 @@ const timelineMilestones = [
   },
   {
     id: "soares-2015-corrigibility",
+    label: "Corrigibility (Soares et al.)",
     date: "2015-01",
     title: "Corrigibility",
     authors: "Nate Soares, Benja Fallenstein, Eliezer Yudkowsky, Stuart Armstrong",
@@ -70,6 +74,7 @@ const timelineMilestones = [
   },
   {
     id: "christiano-2017-corrigibility",
+    label: "Corrigibility (Christiano)",
     date: "2017-06",
     title: "Corrigibility",
     authors: "Paul Christiano",

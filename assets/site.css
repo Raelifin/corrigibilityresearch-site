@@ -354,27 +354,10 @@ h1 ins {
    ========================================================================== */
 
 .timeline-introduction { margin-top: 1.25rem; }
+.timeline-viewport { margin-top: 2.5rem; }
 .timeline-noscript { margin-top: 1.5rem; padding-left: 1rem; border-left: 2px solid var(--red); color: var(--soft); }
 
-.timeline-phase-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem 1.15rem;
-  margin-block: 2rem 1.5rem;  /* longhand: keep .wide's inline margins */
-  padding: 0;
-  list-style: none;
-}
-.timeline-phase-key {
-  display: flex;
-  align-items: center;
-  gap: .4rem;
-  margin: 0;
-  color: var(--soft);
-  font-family: var(--mono);
-  font-size: .62rem;
-  line-height: 1.3;
-}
-.timeline-phase-key::before { content: ""; width: .75rem; height: .75rem; border-radius: 2px; background: var(--phase-color); }
+/* Phase colours: each milestone's label, marker and classification tag. */
 .phase-1 { --phase-color: #b84a3a; --phase-tint: #f8eae7; }
 .phase-2 { --phase-color: #a67b24; --phase-tint: #f7f0df; }
 .phase-3 { --phase-color: #567b75; --phase-tint: #e9f1ef; }
@@ -486,8 +469,9 @@ h1 ins {
   display: inline-block;
   margin-top: .65rem;
   padding: .16rem .38rem;
-  border: 1px solid var(--rule);
-  color: var(--soft);
+  border-left: 3px solid var(--phase-color);
+  background: var(--phase-tint);
+  color: var(--ink);
   font-family: var(--mono);
   font-size: .55rem;
   letter-spacing: .035em;
@@ -508,14 +492,13 @@ h1 ins {
 .timeline-card-copy { font-size: .85rem; line-height: 1.5; }
 
 @media (min-width: 1120px) {
-  .timeline-phase-legend { justify-content: center; margin-bottom: 2rem; }
   .timeline-track { --timeline-year-scale: 7rem; width: min(100%, 60rem); }
   .timeline-track::before { left: 11.5rem; }
   .timeline-axis span { left: 10.4rem; }
   .timeline-milestone { left: 11.5rem; width: calc(100% - 11.5rem); }
   .timeline-label {
     top: 0;
-    left: calc(1.4rem + var(--timeline-label-lane) * 13rem);
+    left: calc(1.4rem + var(--timeline-label-lane, 0) * 13rem);  /* lane set by timeline.js */
     width: 12.2rem;
     font-size: .72rem;
     line-height: 1.3;

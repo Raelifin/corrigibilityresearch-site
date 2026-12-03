@@ -6,20 +6,14 @@
 // or focus, or stays open while anchored. At most one card is anchored; Escape
 // or a click outside closes it. A URL hash naming a milestone id opens it.
 //
-// The track's year range and height come from the data. Label placement:
-// on large screens labels spread into side-by-side lanes; on smaller screens
-// they stay in one column and are nudged down just enough not to overlap.
+// The track's year range and height come from the data. Each milestone's
+// colour comes from its phase (.phase-1 to .phase-4 in site.css), shown in
+// its marker, label and the classification tag on its card.
 
 const timelineTrack = document.querySelector("[data-timeline-track]");
 const timelineViewport = document.querySelector("[data-timeline-viewport]");
 
 if (timelineTrack && timelineViewport) {
-  const timelinePhases = [
-    {number: 1, label: "Identifying the problem"},
-    {number: 2, label: "Technical solutions"},
-    {number: 3, label: "Identifying limitations"},
-    {number: 4, label: "General corrigibility"}
-  ];
   const largeScreen = window.matchMedia("(min-width: 1120px)");
 
   const parseDate = date => date.split("-").map(Number);
@@ -43,15 +37,6 @@ if (timelineTrack && timelineViewport) {
   };
 
   timelineTrack.style.setProperty("--timeline-years", endYear - startYear);
-
-  // Phase legend
-  const legend = document.createElement("ul");
-  legend.className = "timeline-phase-legend wide";
-  legend.setAttribute("aria-label", "Research phases");
-  for (const phase of timelinePhases) {
-    legend.append(textElement("li", `timeline-phase-key phase-${phase.number}`, `${phase.number}. ${phase.label}`));
-  }
-  timelineViewport.before(legend);
 
   // Year axis
   const axis = document.createElement("div");
@@ -80,11 +65,10 @@ if (timelineTrack && timelineViewport) {
 
   // Milestones
   const milestonesPerDate = new Map();
-  const labelLanes = [];
   for (const milestone of orderedMilestones) {
     const item = document.createElement("li");
     const marker = document.createElement("button");
-    const label = textElement("span", "timeline-label", milestone.title);
+    const label = textElement("span", "timeline-label", milestone.label || milestone.title);
     const date = textElement("time", "timeline-year", formatDate(milestone.date));
     const article = document.createElement("article");
     const title = document.createElement("h3");
@@ -93,22 +77,18 @@ if (timelineTrack && timelineViewport) {
     const position = positionForDate(milestone.date);
     const sameDateIndex = milestonesPerDate.get(milestone.date) || 0;
     milestonesPerDate.set(milestone.date, sameDateIndex + 1);
-    let lane = labelLanes.findIndex(lastPosition => position - lastPosition >= 0.8);
-    if (lane === -1) lane = labelLanes.length;
-    labelLanes[lane] = position;
 
     item.id = milestone.id;
     item.className = `timeline-milestone phase-${milestone.phase}`;
     item.style.setProperty("--timeline-offset", position);
     item.style.setProperty("--timeline-date-index", sameDateIndex);
-    item.style.setProperty("--timeline-label-lane", lane);
 
     marker.className = "timeline-marker";
     marker.type = "button";
-    marker.setAttribute("aria-label", `${formatDate(milestone.date)}: ${milestone.title}`);
+    marker.setAttribute("aria-label", `${formatDate(milestone.date)}: ${milestone.label || milestone.title}`);
     marker.setAttribute("aria-expanded", "false");
     marker.setAttribute("aria-controls", `${milestone.id}-card`);
-    label.title = milestone.title;
+    label.title = milestone.label || milestone.title;
     date.dateTime = `${milestone.date}-01`;
 
     article.id = `${milestone.id}-card`;
@@ -143,15 +123,33 @@ if (timelineTrack && timelineViewport) {
     if (!event.target.closest(".timeline-milestone.is-open")) closeAll();
   });
 
-  // Small screens: nudge each label down until it clears the one above.
+  // Label placement, from the labels' measured heights. Large screens: each
+  // label takes the leftmost lane (column) where it clears the label above
+  // it. Lanes 0 and 1 sit left of the open card; a third lane would sit under
+  // it, so the data should stay sparse enough to need only two. Small screens:
+  // one lane, and each label is nudged down until it clears the one above.
   const items = [...timelineTrack.querySelectorAll(".timeline-milestone")];
+  const labelGap = 4;
   const layoutLabels = () => {
-    for (const item of items) item.style.removeProperty("--timeline-label-shift");
-    if (largeScreen.matches) return;
+    for (const item of items) {
+      item.style.removeProperty("--timeline-label-shift");
+      item.style.removeProperty("--timeline-label-lane");
+    }
+    if (largeScreen.matches) {
+      const laneBottoms = [];
+      for (const item of items) {
+        const box = item.querySelector(".timeline-label").getBoundingClientRect();
+        let lane = laneBottoms.findIndex(bottom => bottom + labelGap <= box.top);
+        if (lane === -1) lane = laneBottoms.length;
+        laneBottoms[lane] = box.bottom;
+        if (lane) item.style.setProperty("--timeline-label-lane", lane);
+      }
+      return;
+    }
     let previousBottom = -Infinity;
     for (const item of items) {
       const box = item.querySelector(".timeline-label").getBoundingClientRect();
-      const shift = Math.max(0, previousBottom + 4 - box.top);
+      const shift = Math.max(0, previousBottom + labelGap - box.top);
       if (shift) item.style.setProperty("--timeline-label-shift", `${shift}px`);
       previousBottom = box.bottom + shift;
     }
