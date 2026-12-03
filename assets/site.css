@@ -296,6 +296,9 @@ h1 ins {
 .cta a:hover .arrow,
 .cta a:focus-visible .arrow { transform: translateX(.3rem); }
 @keyframes nudge { 50% { transform: translateX(.3rem); } }
+/* On the homepage the heading and the buttons above already mark the
+   break, so the next section drops its rule. */
+.cta + .contemporary-ai { padding-top: 0; border-top: 0; }
 
 .facts { margin: 3rem 0; border-top: 1px solid var(--rule); }
 .facts dt {
