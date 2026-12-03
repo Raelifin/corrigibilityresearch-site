@@ -14,7 +14,8 @@ It is a static site with no build step and no dependencies, served by GitHub Pag
 | `atlas/timeline.html` | Redirect to `/atlas/`, kept for old links |
 | `fund/index.html` | Corrigibility Research Fund |
 | `assets/site.css` | The one stylesheet for every page |
-| `assets/atlas.js` | Timeline data and rendering |
+| `assets/timeline-data.js` | Timeline milestones (data only) |
+| `assets/timeline.js` | Timeline rendering |
 | `assets/images/` | Images |
 
 ## Local preview
