@@ -203,6 +203,13 @@ footer {
   letter-spacing: .1em;
   text-transform: uppercase;
 }
+.definition .etym {
+  margin-left: .5em;
+  color: var(--soft);
+  letter-spacing: .02em;
+  text-transform: none;
+}
+.definition .etym::before { content: "· "; }
 
 /* Section breaks used across the atlas. */
 .situating,
