@@ -183,7 +183,6 @@ footer {
   margin-top: 4rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--rule);
-  max-width: var(--measure-em);
   color: var(--soft);
   font-size: .82rem;
   line-height: 1.7;
@@ -260,7 +259,46 @@ h1 ins {
 
 .lede + .definition { margin-top: 2.5rem; }
 
-.definition + .purpose { margin-top: 2.5rem; }
+/* Homepage calls to action. They fade in just after the headline's
+   correction lands, then each arrow gives one small nudge; on hover or
+   focus the box fills and the arrow slides forward. */
+.cta { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
+.cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .8rem 1.25rem;
+  border: 1.5px solid var(--ink);
+  font-family: var(--mono);
+  font-size: .82rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  opacity: 0;
+  animation: appear .5s ease-out 1.6s forwards;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.cta a + a { animation-delay: 1.75s; }
+.cta a.primary { background: var(--ink); color: var(--paper); }
+.cta a:hover,
+.cta a:focus-visible { border-color: var(--red); background: var(--red); color: var(--paper); }
+.cta .arrow {
+  display: inline-block;
+  color: var(--red);
+  animation: nudge .9s ease-in-out 2.3s 2;
+  transition: transform .2s ease, color .2s ease;
+}
+.cta a + a .arrow { animation-delay: 2.45s; }
+.cta a.primary .arrow,
+.cta a:hover .arrow,
+.cta a:focus-visible .arrow { color: inherit; }
+.cta a:hover .arrow,
+.cta a:focus-visible .arrow { transform: translateX(.3rem); }
+@keyframes nudge { 50% { transform: translateX(.3rem); } }
+/* On the homepage the heading and the buttons above already mark the
+   break, so the next section drops its rule. */
+.cta + .contemporary-ai { padding-top: 0; border-top: 0; }
 
 .facts { margin: 3rem 0; border-top: 1px solid var(--rule); }
 .facts dt {
@@ -705,5 +743,7 @@ h1 ins {
   html { scroll-behavior: auto; }
   h1 del { animation: none; text-decoration-color: var(--red); }
   h1 ins { animation: none; opacity: 1; }
+  .cta a { animation: none; opacity: 1; }
+  .cta .arrow { animation: none; }
   *, *::before, *::after { transition: none !important; }
 }
