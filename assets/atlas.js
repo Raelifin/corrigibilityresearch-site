@@ -80,6 +80,16 @@ const timelineMilestones = [
     phase: 2
   },
   {
+    date: "2017-06",
+    title: "Corrigibility",
+    authors: "Paul Christiano",
+    summary: "Describes a corrigible agent as one that helps its overseer find and fix mistakes in the AI, stay informed about its behavior, and remain in effective control of resources. Argues that a benign act-based agent would be robustly corrigible if its overseer wanted it to be, and that corrigibility marks out a broad basin of attraction: a sufficiently corrigible agent tends to become more corrigible and better aligned over time.",
+    relevance: "Introduces the basin-of-attraction argument, on which alignment need only aim at a broad region around corrigibility rather than hit a narrow target. Later work, including CAST, takes up and debates this hypothesis.",
+    href: "https://ai-alignment.com/corrigibility-3039e668638",
+    classification: "Conceptual argument",
+    phase: 4
+  },
+  {
     date: "2017-08",
     title: "The Off-Switch Game",
     authors: "Dylan Hadfield-Menell, Anca Dragan, Pieter Abbeel, Stuart Russell",
@@ -107,6 +117,17 @@ const timelineMilestones = [
     relevance: "Demonstrates that objective uncertainty alone is insufficient for robust corrigibility and motivates mechanisms that remain effective under weaker assumptions about the correctness of an agent's models.",
     href: "https://arxiv.org/abs/1709.06275",
     classification: "Critique",
+    phase: 3
+  },
+  {
+    date: "2020-05",
+    title: "Thoughts on Corrigibility",
+    authors: "Alex Turner",
+    publication: "Sequence of posts, 2020–2021",
+    summary: "A sequence examining different notions of corrigibility. Proposes non-obstruction (activating an AI does not reduce the human's attainable value for any goal in a given set) as a concept motivating corrigibility, suggests that corrigibility partly involves an agent correcting for flaws in its own algorithm, argues that a certain formalization of corrigibility is VNM-incoherent, and quantifies corrigibility as humans' ability to modify an agent's policy. The author later noted that the VNM-incoherence result, while technically correct, is practically irrelevant to alignment.",
+    relevance: "Separates corrigibility from related alignment properties and tests candidate formal definitions against coherence requirements, clarifying what a precise definition of corrigibility would need to capture.",
+    href: "https://www.alignmentforum.org/s/vLArRpNdkex68oem8",
+    classification: "Conceptual and formal analysis",
     phase: 3
   },
   {
@@ -292,6 +313,9 @@ if (timelineTrack && timelineViewport) {
     article.append(summarySection, relevanceSection);
     item.append(marker, label, year, article);
     timelineTrack.append(item);
+
+    // The label box is a larger target for the same toggle as the marker.
+    label.addEventListener("click", () => marker.click());
 
     marker.addEventListener("click", () => {
       const willOpen = !item.classList.contains("is-open");
