@@ -1,0 +1,36 @@
+# corrigibilityresearch.org
+
+Source for [corrigibilityresearch.org](https://corrigibilityresearch.org/): an introduction to AI corrigibility, the Corrigibility Research Atlas, and the Corrigibility Research Fund.
+
+It is a static site with no build step and no dependencies, served by GitHub Pages (the domain is set in `CNAME`).
+
+## Layout
+
+| Path | Page |
+| --- | --- |
+| `index.html` | Homepage |
+| `atlas/index.html` | Research Atlas (timeline) |
+| `atlas/start-contributing.html` | Start Contributing (unlisted) |
+| `atlas/timeline.html` | Redirect to `/atlas/`, kept for old links |
+| `fund/index.html` | Corrigibility Research Fund |
+| `assets/site.css` | The one stylesheet for every page |
+| `assets/atlas.js` | Timeline data and rendering |
+| `assets/images/` | Images |
+
+## Local preview
+
+From the repository root:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000/>. Use a local server rather than opening files directly: links such as `atlas/` point to folders, which only resolve to `index.html` when served.
+
+## Contributing
+
+See [`AGENTS.md`](AGENTS.md) for editorial rules (sources, neutrality, attribution) and design conventions. Changes go through pull requests.
+
+## License
+
+Public domain; see [`LICENSE`](LICENSE).

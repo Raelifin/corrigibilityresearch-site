@@ -1,10 +1,10 @@
-# AGENTS.md — Corrigibility Research Atlas
+# AGENTS.md — corrigibilityresearch.org
 
 ## Project mission
 
-Expand the existing Corrigibility Research Fund website into a broader, public, well-sourced reference for corrigibility research. The site should help newcomers learn the subject, researchers understand the intellectual landscape, and potential contributors identify open questions and relevant work.
+Grow corrigibilityresearch.org, home of the Corrigibility Research Fund, into a broader, public, well-sourced reference for corrigibility research. The site should help newcomers learn the subject, researchers understand the intellectual landscape, and potential contributors identify open questions and relevant work.
 
-This is an independently developed proposal on a fork of the existing site. Do not imply that new content represents an official position of the Corrigibility Research Fund, Max Harms, or any listed researcher. Preserve the existing fund's identity and functionality unless explicitly instructed otherwise.
+The site is maintained by Max Harms with help from community contributors. Do not imply that any listed researcher or organization endorses a claim, summary, or research agenda without evidence. Preserve the fund page's identity and functionality unless explicitly instructed otherwise.
 
 ## Product principles
 
@@ -13,7 +13,7 @@ This is an independently developed proposal on a fork of the existing site. Do n
 3. **Distinguish fact from interpretation.** Separate an author's stated claims from our summaries, comparisons, and editorial judgments.
 4. **Make connections explicit.** Explain *how* two ideas relate, not merely that they are related.
 5. **Progressive complexity.** Give newcomers approachable entry points while allowing experts to drill into primary sources.
-6. **Small, reviewable changes.** Prefer incremental work that can eventually be proposed upstream in pull requests.
+6. **Small, reviewable changes.** Prefer incremental work that can be reviewed as a focused pull request.
 
 ## Intended audiences
 
@@ -23,31 +23,31 @@ This is an independently developed proposal on a fork of the existing site. Do n
 
 ## Information architecture
 
-The public site currently has a fund homepage and a three-page Corrigibility Research Atlas.
+The site has three public pages, plus one unlisted page. Every page shares the same masthead: "Corrigibility Research" (linking home) on the left and **Fund ◆ Atlas** on the right, with the current page in red.
 
-### 1. Overview
+### 1. Homepage (`/`)
 
-Introduces a working definition of corrigibility, situates corrigibility within AI alignment, and shows how contemporary AI developers discuss the property.
+Introduces corrigibility with a working definition, links to the Atlas ("Learn More") and the fund ("Get Funding"), and shows how contemporary AI developers discuss the property.
 
-### 2. Research Timeline
+### 2. Research Atlas (`/atlas/`)
 
-Presents a selective, proportionally spaced chronology of corrigibility research. Timeline milestones are stored as structured data in `assets/atlas.js` and rendered as an accessible vertical timeline.
+Presents a selective, proportionally spaced chronology of corrigibility research. Timeline milestones are stored as structured data in `assets/atlas.js` and rendered as an accessible vertical timeline. `/atlas/timeline.html` redirects here and should be kept so old links work.
 
 Each milestone should have a publication date, title, author(s), original URL, neutral summary, relevance to corrigibility, classification, and research phase. Use original publication dates where possible.
 
-### 3. Start Contributing
+### 3. Fund (`/fund/`)
 
-Explains three broad stages of corrigibility research—definition, instantiation, and verification—and illustrates how machine learning, mathematics, philosophy, and interdisciplinary work can contribute across them.
+Preserves the Corrigibility Research Fund's grant, prize, contact, and organizational information. Ask before changing fund information.
 
-### 4. Fund Homepage
+### 4. Start Contributing (`/atlas/start-contributing.html`, unlisted)
 
-Preserves the Corrigibility Research Fund's grant, prize, contact, and organizational information. Atlas additions must not disrupt or imply endorsement by the fund.
+Explains three broad stages of corrigibility research—definition, instantiation, and verification—and illustrates how machine learning, mathematics, philosophy, and interdisciplinary work can contribute across them. Not yet linked from the masthead.
 
 ## Suggested implementation order
 
 1. Inspect the existing repository and document its structure and deployment assumptions.
 2. Preserve the current site's working pages and fund-related information.
-3. Keep the Overview, Research Timeline, and Start Contributing pages accurate and internally consistent.
+3. Keep the homepage, Research Atlas, and Start Contributing pages accurate and internally consistent.
 4. Add or revise timeline milestones using verified primary sources and the existing structured data model.
 5. Introduce new pages only when there is enough sourced content to justify them and the user explicitly requests them.
 
@@ -63,7 +63,7 @@ These are priorities, not authorization to implement every feature in one change
 - Prefer reusable components/functions and clear file organization over a growing monolithic HTML file.
 - Preserve existing URLs, working links, fund information, and deployment configuration unless a change is explicitly approved.
 - Ensure paths work when hosted at the site's actual deployment URL; do not assume a particular local server root.
-- Provide a straightforward local preview workflow and document any commands required.
+- Provide a straightforward local preview workflow and document any commands required. The current workflow is in `README.md`.
 - Avoid requiring client-side JavaScript for essential informational content when practical.
 
 ## Research data and editorial rules
@@ -89,7 +89,7 @@ These are priorities, not authorization to implement every feature in one change
 - Do not add an interactive graph until a simpler list-based view of the same relationships is usable.
 - Optimize for readable long-form content and fast loading.
 
-## Development workflow for Codex
+## Development workflow for agents
 
 For each requested change:
 
@@ -109,4 +109,4 @@ A feature is complete when it works in local preview, uses verifiable sources fo
 
 ## Current direction
 
-The current priority is a concise, credible **Corrigibility Research Atlas** comprising an overview, a research timeline, and guidance for prospective contributors. Keep it selective rather than exhaustive, and expand the information architecture only when new sections have a clear purpose and adequately sourced content.
+The current priority is a concise, credible **Corrigibility Research Atlas** comprising a research timeline and guidance for prospective contributors. Keep it selective rather than exhaustive, and expand the information architecture only when new sections have a clear purpose and adequately sourced content.
