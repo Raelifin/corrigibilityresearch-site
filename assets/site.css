@@ -176,8 +176,11 @@ footer {
   line-height: 1.7;
 }
 
-/* ---------- definition block (homepage and atlas) ---------- */
+/* ==========================================================================
+   Homepage and fund page
+   ========================================================================== */
 
+/* Definition block */
 .definition {
   padding-left: 1.25rem;
   border-left: 2px solid var(--red);
@@ -197,19 +200,6 @@ footer {
   text-transform: none;
 }
 .definition .etym::before { content: "· "; }
-
-/* Section breaks used across the atlas. */
-.situating,
-.contemporary-ai,
-.contributing-section {
-  margin-top: 3.5rem;
-  padding-top: 2.5rem;
-  border-top: 1px solid var(--ink);
-}
-
-/* ==========================================================================
-   Homepage and fund page
-   ========================================================================== */
 
 /* The struck phrase wraps normally; the line is the text-decoration itself,
    so it follows the text across line breaks on narrow screens. */
@@ -283,9 +273,29 @@ h1 ins {
 .cta a:hover .arrow,
 .cta a:focus-visible .arrow { transform: translateX(.3rem); }
 @keyframes nudge { 50% { transform: translateX(.3rem); } }
-/* On the homepage the heading and the buttons above already mark the
-   break, so the next section drops its rule. */
-.cta + .contemporary-ai { padding-top: 0; border-top: 0; }
+
+/* "Corrigibility in Contemporary AI Systems". No rule above it: the heading
+   and the buttons already mark the break. */
+.contemporary-ai { margin-top: 3.5rem; }
+
+/* Contemporary AI figures (.wide on large screens) */
+.contemporary-ai-examples { display: grid; gap: 1rem; margin-top: 2rem; }
+.contemporary-ai-examples figure { min-width: 0; padding: 1rem; border: 1px solid var(--rule); }
+.contemporary-ai-examples figure > a { display: block; overflow: hidden; background: #f4f2ec; }
+.contemporary-ai-examples img { width: 100%; transition: transform .15s ease; }
+.contemporary-ai-examples figure > a:hover img { transform: scale(1.012); }
+.contemporary-ai-examples figcaption {
+  margin-top: .75rem;
+  color: var(--soft);
+  font-family: var(--mono);
+  font-size: .68rem;
+  line-height: 1.45;
+}
+@media (min-width: 1120px) {
+  .contemporary-ai-examples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contemporary-ai-examples figure > a { display: grid; place-items: center; aspect-ratio: 8 / 5; }
+  .contemporary-ai-examples img { height: 100%; object-fit: contain; }
+}
 
 .facts { margin: 3rem 0; border-top: 1px solid var(--rule); }
 .facts dt {
@@ -335,122 +345,6 @@ h1 ins {
 .log time { padding-top: .2rem; color: var(--soft); font-family: var(--mono); font-size: .78rem; }
 @media (min-width: 640px) {
   .log li { grid-template-columns: 7.5rem 1fr; gap: 1rem; }
-}
-
-/* ==========================================================================
-   Atlas: overview
-   ========================================================================== */
-
-.atlas-definition .definition { margin-top: 1.5rem; }
-
-.etymology { margin-top: 3rem; }
-
-.situating-copy ul { margin-top: .8rem; }
-.situating-rationale { margin-top: 2.5rem; }
-
-/* Approach/property diagram (a figure: .wide on large screens) */
-.inquiry-visual { margin-top: 2rem; }
-.inquiry-toggle {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: min(100%, var(--measure));
-  margin: 0 auto 1rem;
-  border: 1px solid var(--ink);
-}
-.inquiry-toggle button {
-  min-height: 2.7rem;
-  padding: .55rem .45rem;
-  border: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: .64rem;
-  letter-spacing: .035em;
-  cursor: pointer;
-  transition: background .15s, color .15s;
-}
-.inquiry-toggle button + button { border-left: 1px solid var(--ink); }
-.inquiry-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-.inquiry-toggle button:focus-visible { position: relative; z-index: 1; }
-
-.alignment-frame { padding: 1rem; border: 1px solid var(--rule); }
-.alignment-frame-title {
-  margin-bottom: 1.15rem;
-  padding-bottom: .75rem;
-  border-bottom: 1px solid var(--rule);
-  font-size: 1.35rem;
-  font-weight: 500;
-}
-.alignment-frame-body { display: grid; gap: 1rem; align-items: center; }
-.inquiry-category {
-  padding: 1.2rem;
-  border: 1px solid var(--rule);
-  transition: border-color .15s, background .15s, box-shadow .15s;
-}
-.inquiry-category.is-start { border-color: var(--red); background: var(--tint); box-shadow: inset 3px 0 0 var(--red); }
-.inquiry-category h4 { margin-bottom: .9rem; font-size: 1.15rem; }
-.inquiry-category ul { display: grid; gap: .45rem; padding: 0; list-style: none; }
-.inquiry-category li {
-  margin: 0;
-  padding: .42rem .55rem;
-  border: 1px solid var(--rule);
-  font-family: var(--mono);
-  font-size: .68rem;
-  line-height: 1.4;
-}
-.inquiry-arrow { display: grid; justify-items: center; gap: .35rem; color: var(--red); }
-.inquiry-arrow svg {
-  width: 7rem;
-  overflow: visible;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transform: rotate(90deg);
-  transition: transform .18s ease;
-}
-.alignment-frame[data-active-framing="property"] .inquiry-arrow svg { transform: rotate(-90deg); }
-.inquiry-arrow span {
-  color: var(--soft);
-  font-family: var(--mono);
-  font-size: .56rem;
-  letter-spacing: .04em;
-  text-align: center;
-  text-transform: uppercase;
-}
-.inquiry-explanation {
-  max-width: var(--measure);
-  margin-top: 1.2rem;
-  padding-left: 1rem;
-  border-left: 2px solid var(--red);
-}
-@media (min-width: 1120px) {
-  .alignment-frame { padding: 1.3rem; }
-  .alignment-frame-body { grid-template-columns: minmax(0, 1fr) minmax(7rem, .32fr) minmax(0, 1fr); }
-  .inquiry-category { min-height: 15rem; }
-  .inquiry-arrow svg { width: 100%; max-width: 8rem; transform: none; }
-  .alignment-frame[data-active-framing="property"] .inquiry-arrow svg { transform: rotate(180deg); }
-  .inquiry-toggle button { padding-inline: .8rem; font-size: .68rem; }
-}
-
-/* Contemporary AI figures (.wide on large screens) */
-.contemporary-ai-examples { display: grid; gap: 1rem; margin-top: 2rem; }
-.contemporary-ai-examples figure { min-width: 0; padding: 1rem; border: 1px solid var(--rule); }
-.contemporary-ai-examples figure > a { display: block; overflow: hidden; background: #f4f2ec; }
-.contemporary-ai-examples img { width: 100%; transition: transform .15s ease; }
-.contemporary-ai-examples figure > a:hover img { transform: scale(1.012); }
-.contemporary-ai-examples figcaption {
-  margin-top: .75rem;
-  color: var(--soft);
-  font-family: var(--mono);
-  font-size: .68rem;
-  line-height: 1.45;
-}
-@media (min-width: 1120px) {
-  .contemporary-ai-examples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .contemporary-ai-examples figure > a { display: grid; place-items: center; aspect-ratio: 8 / 5; }
-  .contemporary-ai-examples img { height: 100%; object-fit: contain; }
 }
 
 /* ==========================================================================
@@ -666,6 +560,12 @@ h1 ins {
    ========================================================================== */
 
 .contributing-introduction { margin-top: 1.5rem; }
+
+.contributing-section {
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--ink);
+}
 
 .research-stages,
 .contribution-paths { display: grid; gap: 1rem; margin-top: 1.75rem; padding: 0; list-style: none; }
