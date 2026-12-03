@@ -42,7 +42,7 @@ const timelineMilestones = [
   {
     id: "soares-2015-corrigibility",
     label: "Corrigibility (Soares et al.)",
-    date: "2015-01",
+    date: "2014-10",
     title: "Corrigibility",
     authors: "Nate Soares, Benja Fallenstein, Eliezer Yudkowsky, Stuart Armstrong",
     summary: "Introduces corrigibility as a technical research problem and investigates utility functions that allow agents to accept shutdown without incentivizing them to cause or prevent it. Considers how these properties might persist through self-modification and the creation of subsystems.",
@@ -160,17 +160,6 @@ const timelineMilestones = [
     summary: "Proposes making corrigibility an agent's sole terminal objective, centered on empowering a designated principal to correct the agent. Explores its conceptual foundations, possible mathematical formalizations, and the hypothesis of an attractor basin of corrigibility.",
     relevance: "Reframes corrigibility as a potentially general alignment target rather than a collection of narrow intervention mechanisms, suggesting that other forms of alignment might be achieved through a corrigible system.",
     href: "https://www.lesswrong.com/s/KfCjeconYRdFbMxsy",
-    classification: "Research agenda",
-    phase: 4
-  },
-  {
-    id: "potham-2025-cast-foundation-models",
-    date: "2025-06",
-    title: "Corrigibility as a Singular Target: A Vision for Inherently Reliable Foundation Models",
-    authors: "Ram Potham, Max Harms",
-    summary: "Extends CAST to foundation models and outlines an empirical research agenda involving supervised fine-tuning, reinforcement learning from AI feedback, synthetic training data, and evaluations across model scales.",
-    relevance: "Provides a bridge between conceptual corrigibility research and contemporary machine learning, outlining how general corrigibility might be trained and empirically investigated in existing AI architectures.",
-    href: "https://arxiv.org/abs/2506.03056",
     classification: "Research agenda",
     phase: 4
   },
