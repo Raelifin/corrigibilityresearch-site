@@ -447,7 +447,7 @@ h1 ins {
   --timeline-year-scale: 8rem;
   position: relative;
   width: 100%;
-  height: calc(2rem + var(--timeline-years) * var(--timeline-year-scale));  /* --timeline-years is set by timeline.js */
+  height: calc(2rem + var(--timeline-years) * var(--timeline-year-scale));  /* --timeline-years is set by atlas-timeline.js */
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -497,7 +497,7 @@ h1 ins {
 .timeline-label {
   position: absolute;
   z-index: 1;
-  top: var(--timeline-label-shift, 0px);  /* set by timeline.js so labels don't overlap */
+  top: var(--timeline-label-shift, 0px);  /* set by atlas-timeline.js so labels don't overlap */
   left: 1.15rem;
   display: block;
   width: calc(100% - 1.5rem);
@@ -541,7 +541,7 @@ h1 ins {
   .timeline-milestone { left: 11.5rem; width: calc(100% - 11.5rem); }
   .timeline-label {
     top: 0;
-    left: calc(1.4rem + var(--timeline-label-lane, 0) * 13rem);  /* lane set by timeline.js */
+    left: calc(1.4rem + var(--timeline-label-lane, 0) * 13rem);  /* lane set by atlas-timeline.js */
     width: 12.2rem;
     font-size: .72rem;
     line-height: 1.3;
@@ -591,10 +591,8 @@ h1 ins {
 .contributing-section { margin-top: 3.5rem; }
 
 .research-stages,
-.contribution-paths { display: grid; gap: 1rem; margin-top: 1.75rem; padding: 0; list-style: none; }
+.contribution-paths { display: grid; gap: 2rem; margin-top: 1.75rem; padding: 0; list-style: none; }
 .research-stages li { margin: 0; }
-.research-stages li,
-.contribution-paths article { padding: 1.25rem; border: 1px solid var(--rule); }
 .research-stages p,
 .contribution-paths p { margin-top: .65rem; }
 .stage-number {
