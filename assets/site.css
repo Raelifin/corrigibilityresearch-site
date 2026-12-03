@@ -354,6 +354,7 @@ h1 ins {
    ========================================================================== */
 
 .timeline-introduction { margin-top: 1.25rem; }
+.timeline-noscript { margin-top: 1.5rem; padding-left: 1rem; border-left: 2px solid var(--red); color: var(--soft); }
 
 .timeline-phase-legend {
   display: flex;
