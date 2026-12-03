@@ -140,10 +140,13 @@ h4 { font-size: 1rem; font-weight: 500; line-height: 1.3; }
   text-transform: uppercase;
 }
 .masthead a { text-decoration: none; }
-.masthead .org,
 .masthead .brand,
 .masthead .atlas-title { color: var(--ink); font-weight: 500; }
 .masthead a:hover { color: var(--red); }
+
+/* Site-wide navigation. Add pages here as the site grows. */
+.site-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; letter-spacing: .06em; }
+.site-nav a[aria-current="page"] { color: var(--red); }
 
 .atlas-nav {
   display: flex;
@@ -172,7 +175,7 @@ footer {
   line-height: 1.7;
 }
 
-/* ---------- definition block (fund page and atlas) ---------- */
+/* ---------- definition block (homepage and atlas) ---------- */
 
 .definition {
   padding-left: 1.25rem;
@@ -190,6 +193,7 @@ footer {
 /* Section breaks used across the atlas. */
 .situating,
 .contemporary-ai,
+.further-reading,
 .contributing-section,
 .timeline-more {
   margin-top: 3.5rem;
@@ -198,7 +202,7 @@ footer {
 }
 
 /* ==========================================================================
-   Fund homepage
+   Homepage and fund page
    ========================================================================== */
 
 /* The struck phrase wraps normally; the line is the text-decoration itself,
@@ -222,6 +226,43 @@ h1 ins {
 @keyframes appear { to { opacity: 1; } }
 
 .lede { margin-top: 2rem; font-size: 1.12rem; }
+.byline + .lede { margin-top: 1.5rem; }
+
+.byline {
+  margin-top: .6rem;
+  color: var(--soft);
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.byline a { text-decoration: none; }
+
+.lede + .definition { margin-top: 2.5rem; }
+
+/* A prominent link to another page of the site. */
+.callout {
+  display: block;
+  margin-top: 2.5rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--red);
+  background: var(--wash);
+  text-decoration: none;
+  transition: border-color .15s ease, background .15s ease;
+}
+.callout:hover { border-color: var(--red); background: var(--tint); color: inherit; }
+.callout .label {
+  display: block;
+  font-family: var(--mono);
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.callout .description { display: block; margin-top: .3rem; font-size: .95rem; line-height: 1.5; }
+
+.reading-list { margin-top: 1.25rem; }
 
 .facts { margin: 3rem 0; border-top: 1px solid var(--rule); }
 .facts dt {
