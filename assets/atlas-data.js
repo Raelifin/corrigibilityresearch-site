@@ -1,4 +1,4 @@
-// Research Atlas timeline data. Rendered by assets/timeline.js.
+// Research Atlas data: the milestones shown by every view (see assets/atlas.js).
 //
 // One entry per milestone, in chronological order. Fields:
 //   id              stable, human-readable, unique (author-year-short-title);
@@ -6,13 +6,17 @@
 //                   published
 //   date            "YYYY-MM", original publication date
 //   title, authors, href (link to the original source)
+//   label           optional shorter or disambiguated title for the timeline
 //   publication     optional venue or format line
 //   summary         neutral, site-authored summary of the work
 //   relevance       site-authored note on its relevance to corrigibility
 //   classification  short label, e.g. "Formal result"
-//   phase           1-4, see timelinePhases in assets/timeline.js
+//   phase           1-4, the research stage from the atlas's original
+//                   four-stage framing (not currently displayed):
+//                   1 identifying the problem, 2 technical solutions,
+//                   3 identifying limitations, 4 general corrigibility
 
-const timelineMilestones = [
+const atlasMilestones = [
   {
     id: "omohundro-2008-basic-ai-drives",
     date: "2008-02",
@@ -36,8 +40,9 @@ const timelineMilestones = [
     phase: 1
   },
   {
-    id: "soares-2015-corrigibility",
-    date: "2015-01",
+    id: "soares-2014-corrigibility",
+    label: "Corrigibility (Soares et al.)",
+    date: "2014-10",
     title: "Corrigibility",
     authors: "Nate Soares, Benja Fallenstein, Eliezer Yudkowsky, Stuart Armstrong",
     summary: "Introduces corrigibility as a technical research problem and investigates utility functions that allow agents to accept shutdown without incentivizing them to cause or prevent it. Considers how these properties might persist through self-modification and the creation of subsystems.",
@@ -70,6 +75,7 @@ const timelineMilestones = [
   },
   {
     id: "christiano-2017-corrigibility",
+    label: "Corrigibility (Christiano)",
     date: "2017-06",
     title: "Corrigibility",
     authors: "Paul Christiano",
@@ -154,17 +160,6 @@ const timelineMilestones = [
     summary: "Proposes making corrigibility an agent's sole terminal objective, centered on empowering a designated principal to correct the agent. Explores its conceptual foundations, possible mathematical formalizations, and the hypothesis of an attractor basin of corrigibility.",
     relevance: "Reframes corrigibility as a potentially general alignment target rather than a collection of narrow intervention mechanisms, suggesting that other forms of alignment might be achieved through a corrigible system.",
     href: "https://www.lesswrong.com/s/KfCjeconYRdFbMxsy",
-    classification: "Research agenda",
-    phase: 4
-  },
-  {
-    id: "potham-2025-cast-foundation-models",
-    date: "2025-06",
-    title: "Corrigibility as a Singular Target: A Vision for Inherently Reliable Foundation Models",
-    authors: "Ram Potham, Max Harms",
-    summary: "Extends CAST to foundation models and outlines an empirical research agenda involving supervised fine-tuning, reinforcement learning from AI feedback, synthetic training data, and evaluations across model scales.",
-    relevance: "Provides a bridge between conceptual corrigibility research and contemporary machine learning, outlining how general corrigibility might be trained and empirically investigated in existing AI architectures.",
-    href: "https://arxiv.org/abs/2506.03056",
     classification: "Research agenda",
     phase: 4
   },

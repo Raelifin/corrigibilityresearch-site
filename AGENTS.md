@@ -31,7 +31,7 @@ Introduces corrigibility with a working definition, links to the Atlas ("Learn M
 
 ### 2. Research Atlas (`/atlas/`)
 
-Presents a selective, proportionally spaced chronology of corrigibility research. Timeline milestones are stored as structured data in `assets/timeline-data.js` (documented at the top of that file) and rendered by `assets/timeline.js` as an accessible vertical timeline. `/atlas/timeline.html` redirects here and should be kept so old links work.
+Presents a selective set of influential corrigibility research, switchable between views: a list (the default), a proportionally spaced timeline, and a planned graph. Milestones are stored as structured data in `assets/atlas-data.js` (documented at the top of that file). `assets/atlas.js` holds shared helpers and the view switcher, and each view is its own file (`assets/atlas-list.js`, `assets/atlas-timeline.js`, `assets/atlas-graph.js`). `/atlas/timeline.html` redirects here and should be kept so old links work.
 
 Each milestone should have a stable ID, a publication date, title, author(s), original URL, neutral summary, relevance to corrigibility, classification, and research phase. Use original publication dates where possible.
 
