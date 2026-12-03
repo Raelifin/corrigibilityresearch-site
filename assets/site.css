@@ -144,9 +144,23 @@ h4 { font-size: 1rem; font-weight: 500; line-height: 1.3; }
 .masthead .atlas-title { color: var(--ink); font-weight: 500; }
 .masthead a:hover { color: var(--red); }
 
-/* Site-wide navigation. Add pages here as the site grows. */
-.site-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; letter-spacing: .06em; }
-.site-nav a[aria-current="page"] { color: var(--red); }
+/* Site-wide navigation. Add pages as <li> items; a grey diamond separates
+   neighbouring items. The current page (site name on the homepage, a nav
+   item elsewhere) is red plain text, not a link. */
+.masthead .brand[aria-current="page"],
+.site-nav [aria-current="page"] { color: var(--red); }
+.site-nav ul { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; letter-spacing: .06em; }
+.site-nav li { margin: 0; }
+.site-nav li + li::before {
+  content: "";
+  display: inline-block;
+  width: .3rem;
+  height: .3rem;
+  margin: 0 .85rem;
+  background: var(--soft);
+  transform: rotate(45deg);
+  vertical-align: .15em;
+}
 
 .atlas-nav {
   display: flex;
