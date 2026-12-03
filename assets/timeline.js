@@ -6,9 +6,7 @@
 // or focus, or stays open while anchored. At most one card is anchored; Escape
 // or a click outside closes it. A URL hash naming a milestone id opens it.
 //
-// The track's year range and height come from the data. Each milestone's
-// colour comes from its phase (.phase-1 to .phase-4 in site.css), shown in
-// its marker, label and the classification tag on its card.
+// The track's year range and height come from the data.
 
 const timelineTrack = document.querySelector("[data-timeline-track]");
 const timelineViewport = document.querySelector("[data-timeline-viewport]");
@@ -79,7 +77,7 @@ if (timelineTrack && timelineViewport) {
     milestonesPerDate.set(milestone.date, sameDateIndex + 1);
 
     item.id = milestone.id;
-    item.className = `timeline-milestone phase-${milestone.phase}`;
+    item.className = "timeline-milestone";
     item.style.setProperty("--timeline-offset", position);
     item.style.setProperty("--timeline-date-index", sameDateIndex);
 

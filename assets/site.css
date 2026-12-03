@@ -357,11 +357,6 @@ h1 ins {
 .timeline-viewport { margin-top: 2.5rem; }
 .timeline-noscript { margin-top: 1.5rem; padding-left: 1rem; border-left: 2px solid var(--red); color: var(--soft); }
 
-/* Phase colours: each milestone's label, marker and classification tag. */
-.phase-1 { --phase-color: #b84a3a; --phase-tint: #f8eae7; }
-.phase-2 { --phase-color: #a67b24; --phase-tint: #f7f0df; }
-.phase-3 { --phase-color: #567b75; --phase-tint: #e9f1ef; }
-.phase-4 { --phase-color: #6f628d; --phase-tint: #efecf5; }
 
 .timeline-track {
   --timeline-year-scale: 8rem;
@@ -404,7 +399,7 @@ h1 ins {
   width: .92rem;
   height: .92rem;
   padding: 0;
-  border: 2px solid var(--phase-color);
+  border: 2px solid var(--red);
   border-radius: 50%;
   background: var(--paper);
   cursor: pointer;
@@ -412,7 +407,7 @@ h1 ins {
 }
 .timeline-marker:hover,
 .timeline-marker:focus-visible,
-.timeline-milestone.is-open .timeline-marker { background: var(--phase-color); outline: 0; box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--phase-color); }
+.timeline-milestone.is-open .timeline-marker { background: var(--red); outline: 0; box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--red); }
 
 .timeline-label {
   position: absolute;
@@ -422,8 +417,8 @@ h1 ins {
   display: block;
   width: calc(100% - 1.5rem);
   padding: .32rem .5rem;
-  border-left: 3px solid var(--phase-color);
-  background: var(--phase-tint);
+  border-left: 3px solid var(--red);
+  background: var(--tint);
   cursor: pointer;
   font-family: var(--mono);
   font-size: .62rem;
@@ -469,8 +464,8 @@ h1 ins {
   display: inline-block;
   margin-top: .65rem;
   padding: .16rem .38rem;
-  border-left: 3px solid var(--phase-color);
-  background: var(--phase-tint);
+  border-left: 3px solid var(--red);
+  background: var(--tint);
   color: var(--ink);
   font-family: var(--mono);
   font-size: .55rem;

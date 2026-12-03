@@ -11,9 +11,10 @@
 //   summary         neutral, site-authored summary of the work
 //   relevance       site-authored note on its relevance to corrigibility
 //   classification  short label, e.g. "Formal result"
-//   phase           1-4, sets the colour: 1 identifying the problem,
-//                   2 technical solutions, 3 identifying limitations,
-//                   4 general corrigibility
+//   phase           1-4, the research stage from the atlas's original
+//                   four-stage framing (not currently displayed):
+//                   1 identifying the problem, 2 technical solutions,
+//                   3 identifying limitations, 4 general corrigibility
 
 const timelineMilestones = [
   {
