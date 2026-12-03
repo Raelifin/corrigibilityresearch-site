@@ -23,7 +23,7 @@ The site is maintained by Max Harms with help from community contributors. Do no
 
 ## Information architecture
 
-The site has three public pages, plus one unlisted page. Every page shares the same masthead: "Corrigibility Research" (linking home) on the left and **Fund ◆ Atlas** on the right, with the current page in red.
+The site has four pages. Every page shares the same masthead: "Corrigibility Research" (linking home) on the left and **Fund ◆ Atlas ◆ Contribute** on the right, with the current page in red.
 
 ### 1. Homepage (`/`)
 
@@ -39,15 +39,15 @@ Each milestone should have a stable ID, a publication date, title, author(s), or
 
 Preserves the Corrigibility Research Fund's grant, prize, contact, and organizational information. Ask before changing fund information.
 
-### 4. Start Contributing (`/atlas/start-contributing.html`, unlisted)
+### 4. Contribute (`/contribute/`)
 
-Explains three broad stages of corrigibility research—definition, instantiation, and verification—and illustrates how machine learning, mathematics, philosophy, and interdisciplinary work can contribute across them. Not yet linked from the masthead.
+Explains three broad stages of corrigibility research—definition, instantiation, and verification—and illustrates how machine learning, mathematics, philosophy, and interdisciplinary work can contribute across them. `/atlas/start-contributing.html` redirects here and should be kept so old links work.
 
 ## Suggested implementation order
 
 1. Inspect the existing repository and document its structure and deployment assumptions.
 2. Preserve the current site's working pages and fund-related information.
-3. Keep the homepage, Research Atlas, and Start Contributing pages accurate and internally consistent.
+3. Keep the homepage, Research Atlas, and Contribute pages accurate and internally consistent.
 4. Add or revise timeline milestones using verified primary sources and the existing structured data model.
 5. Introduce new pages only when there is enough sourced content to justify them and the user explicitly requests them.
 

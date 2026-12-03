@@ -583,16 +583,12 @@ h1 ins {
 .atlas-more a { font-family: var(--mono); font-size: .72rem; }
 
 /* ==========================================================================
-   Atlas: start contributing
+   Contribute page
    ========================================================================== */
 
 .contributing-introduction { margin-top: 1.5rem; }
 
-.contributing-section {
-  margin-top: 3.5rem;
-  padding-top: 2.5rem;
-  border-top: 1px solid var(--ink);
-}
+.contributing-section { margin-top: 3.5rem; }
 
 .research-stages,
 .contribution-paths { display: grid; gap: 1rem; margin-top: 1.75rem; padding: 0; list-style: none; }
@@ -627,7 +623,7 @@ h1 ins {
   font-style: italic;
 }
 
-.contribution-matrix { margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid var(--rule); }
+.contribution-matrix { margin-top: 3rem; }
 .contribution-matrix > header p { margin-top: .5rem; }
 .matrix-figure { margin-top: 1.5rem; }
 .contribution-matrix-scroll {
