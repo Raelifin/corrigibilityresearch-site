@@ -1,5 +1,20 @@
+// Research Atlas timeline data. Rendered by assets/timeline.js.
+//
+// One entry per milestone, in chronological order. Fields:
+//   id              stable, human-readable, unique (author-year-short-title);
+//                   used as the page anchor (#id), so never change it once
+//                   published
+//   date            "YYYY-MM", original publication date
+//   title, authors, href (link to the original source)
+//   publication     optional venue or format line
+//   summary         neutral, site-authored summary of the work
+//   relevance       site-authored note on its relevance to corrigibility
+//   classification  short label, e.g. "Formal result"
+//   phase           1-4, see timelinePhases in assets/timeline.js
+
 const timelineMilestones = [
   {
+    id: "omohundro-2008-basic-ai-drives",
     date: "2008-02",
     title: "The Basic AI Drives",
     authors: "Stephen Omohundro",
@@ -10,6 +25,7 @@ const timelineMilestones = [
     phase: 1
   },
   {
+    id: "bostrom-2012-superintelligent-will",
     date: "2012-06",
     title: "The Superintelligent Will",
     authors: "Nick Bostrom",
@@ -20,6 +36,7 @@ const timelineMilestones = [
     phase: 1
   },
   {
+    id: "soares-2015-corrigibility",
     date: "2015-01",
     title: "Corrigibility",
     authors: "Nate Soares, Benja Fallenstein, Eliezer Yudkowsky, Stuart Armstrong",
@@ -30,16 +47,7 @@ const timelineMilestones = [
     phase: 2
   },
   {
-    date: "2016-12",
-    title: "Cooperative Inverse Reinforcement Learning",
-    authors: "Dylan Hadfield-Menell, Stuart Russell, Pieter Abbeel, Anca Dragan",
-    summary: "Formulates value alignment as a cooperative game between a human and an AI system sharing a reward function that is initially unknown to the AI. Optimal behavior can involve active learning, communication, and teaching.",
-    relevance: "Introduces a framework in which uncertainty about objectives can incentivize agents to seek human guidance rather than treating their initial understanding of human preferences as definitive.",
-    href: "https://arxiv.org/abs/1606.03137",
-    classification: "Formal framework",
-    phase: 2
-  },
-  {
+    id: "orseau-2016-safely-interruptible-agents",
     date: "2016-06",
     title: "Safely Interruptible Agents",
     authors: "Laurent Orseau, Stuart Armstrong",
@@ -50,6 +58,18 @@ const timelineMilestones = [
     phase: 2
   },
   {
+    id: "hadfield-menell-2016-cirl",
+    date: "2016-12",
+    title: "Cooperative Inverse Reinforcement Learning",
+    authors: "Dylan Hadfield-Menell, Stuart Russell, Pieter Abbeel, Anca Dragan",
+    summary: "Formulates value alignment as a cooperative game between a human and an AI system sharing a reward function that is initially unknown to the AI. Optimal behavior can involve active learning, communication, and teaching.",
+    relevance: "Introduces a framework in which uncertainty about objectives can incentivize agents to seek human guidance rather than treating their initial understanding of human preferences as definitive.",
+    href: "https://arxiv.org/abs/1606.03137",
+    classification: "Formal framework",
+    phase: 2
+  },
+  {
+    id: "christiano-2017-corrigibility",
     date: "2017-06",
     title: "Corrigibility",
     authors: "Paul Christiano",
@@ -60,6 +80,7 @@ const timelineMilestones = [
     phase: 4
   },
   {
+    id: "hadfield-menell-2017-off-switch-game",
     date: "2017-08",
     title: "The Off-Switch Game",
     authors: "Dylan Hadfield-Menell, Anca Dragan, Pieter Abbeel, Stuart Russell",
@@ -70,6 +91,7 @@ const timelineMilestones = [
     phase: 2
   },
   {
+    id: "armstrong-2017-indifference-methods",
     date: "2017-12",
     title: "‘Indifference’ Methods for Managing Agent Rewards",
     authors: "Stuart Armstrong, Xavier O'Rourke",
@@ -80,6 +102,7 @@ const timelineMilestones = [
     phase: 2
   },
   {
+    id: "carey-2018-incorrigibility-in-cirl",
     date: "2018-12",
     title: "Incorrigibility in the CIRL Framework",
     authors: "Ryan Carey",
@@ -90,6 +113,7 @@ const timelineMilestones = [
     phase: 3
   },
   {
+    id: "turner-2020-thoughts-on-corrigibility",
     date: "2020-05",
     title: "Thoughts on Corrigibility",
     authors: "Alex Turner",
@@ -101,6 +125,7 @@ const timelineMilestones = [
     phase: 3
   },
   {
+    id: "carey-2023-human-control",
     date: "2023-07",
     title: "Human Control: Definitions and Algorithms",
     authors: "Ryan Carey, Tom Everitt",
@@ -111,6 +136,7 @@ const timelineMilestones = [
     phase: 3
   },
   {
+    id: "thornley-2024-shutdown-problem",
     date: "2024-06",
     title: "The Shutdown Problem: An AI Engineering Puzzle for Decision Theorists",
     authors: "Elliott Thornley",
@@ -121,6 +147,7 @@ const timelineMilestones = [
     phase: 3
   },
   {
+    id: "harms-2024-cast",
     date: "2024-06",
     title: "CAST: Corrigibility as Singular Target",
     authors: "Max Harms",
@@ -131,6 +158,7 @@ const timelineMilestones = [
     phase: 4
   },
   {
+    id: "potham-2025-cast-foundation-models",
     date: "2025-06",
     title: "Corrigibility as a Singular Target: A Vision for Inherently Reliable Foundation Models",
     authors: "Ram Potham, Max Harms",
@@ -141,6 +169,7 @@ const timelineMilestones = [
     phase: 4
   },
   {
+    id: "hudson-2026-corrigibility-transformation",
     date: "2026-07",
     title: "Corrigibility Transformation: Constructing Goals That Accept Updates",
     authors: "Rubi Hudson",
@@ -152,6 +181,7 @@ const timelineMilestones = [
     phase: 2
   },
   {
+    id: "berns-2026-deconfusing-corrigibility",
     date: "2026-10",
     title: "Deconfusing Corrigibility",
     authors: "Anson Berns",
@@ -162,148 +192,3 @@ const timelineMilestones = [
     phase: 4
   }
 ];
-
-const timelineTrack = document.querySelector("[data-timeline-track]");
-const timelineViewport = document.querySelector("[data-timeline-viewport]");
-
-if (timelineTrack && timelineViewport) {
-  const timelineStartYear = 2008;
-  const timelineEndYear = 2027;
-  const orderedTimelineMilestones = [...timelineMilestones].sort((a, b) => a.date.localeCompare(b.date));
-  const formatTimelineDate = date => {
-    const [year, month] = date.split("-").map(Number);
-    return new Intl.DateTimeFormat("en", {month: "short", year: "numeric", timeZone: "UTC"}).format(new Date(Date.UTC(year, month - 1, 1)));
-  };
-  const timelinePositionForDate = date => {
-    const [year, month] = date.split("-").map(Number);
-    return year - timelineStartYear + (month - 1) / 12;
-  };
-  const timelinePhases = [
-    {number: 1, label: "Identifying the problem"},
-    {number: 2, label: "Technical solutions"},
-    {number: 3, label: "Identifying limitations"},
-    {number: 4, label: "General corrigibility"}
-  ];
-  const milestonesSeenPerDate = new Map();
-  const timelineLabelLanes = [];
-  const axis = document.createElement("div");
-  const phases = document.createElement("ul");
-
-  phases.className = "timeline-phase-legend wide";
-  phases.setAttribute("aria-label", "Research phases");
-  for (const phase of timelinePhases) {
-    const phaseItem = document.createElement("li");
-    phaseItem.className = `timeline-phase-key phase-${phase.number}`;
-    phaseItem.textContent = `${phase.number}. ${phase.label}`;
-    phases.append(phaseItem);
-  }
-  timelineViewport.before(phases);
-
-  axis.className = "timeline-axis";
-  axis.setAttribute("aria-hidden", "true");
-  for (let tickYear = timelineStartYear; tickYear < timelineEndYear; tickYear += 2) {
-    const tick = document.createElement("span");
-    tick.style.setProperty("--timeline-offset", tickYear - timelineStartYear);
-    tick.textContent = tickYear;
-    axis.append(tick);
-  }
-  timelineTrack.append(axis);
-
-  for (const milestone of orderedTimelineMilestones) {
-    const item = document.createElement("li");
-    const article = document.createElement("article");
-    const year = document.createElement("time");
-    const title = document.createElement("h3");
-    const link = document.createElement("a");
-    const authors = document.createElement("p");
-    const publication = document.createElement("p");
-    const summarySection = document.createElement("section");
-    const summaryLabel = document.createElement("h4");
-    const summary = document.createElement("p");
-    const relevanceSection = document.createElement("section");
-    const relevanceLabel = document.createElement("h4");
-    const relevance = document.createElement("p");
-    const marker = document.createElement("button");
-    const label = document.createElement("span");
-
-    item.className = `timeline-milestone phase-${milestone.phase}`;
-    const sameDateIndex = milestonesSeenPerDate.get(milestone.date) || 0;
-    const timelinePosition = timelinePositionForDate(milestone.date);
-    milestonesSeenPerDate.set(milestone.date, sameDateIndex + 1);
-    item.style.setProperty("--timeline-offset", timelinePosition);
-    item.style.setProperty("--timeline-date-index", sameDateIndex);
-    let labelLane = timelineLabelLanes.findIndex(lastPosition => timelinePosition - lastPosition >= 0.8);
-    if (labelLane === -1) labelLane = timelineLabelLanes.length;
-    timelineLabelLanes[labelLane] = timelinePosition;
-    item.style.setProperty("--timeline-label-lane", labelLane);
-    marker.className = "timeline-marker";
-    marker.type = "button";
-    const displayDate = formatTimelineDate(milestone.date);
-    marker.setAttribute("aria-label", `${displayDate}: ${milestone.title}`);
-    marker.setAttribute("aria-expanded", "false");
-    label.className = "timeline-label";
-    label.textContent = milestone.title;
-    label.title = milestone.title;
-    year.className = "timeline-year";
-    year.dateTime = `${milestone.date}-01`;
-    year.textContent = displayDate;
-    link.href = milestone.href;
-    link.textContent = milestone.title;
-    title.append(link);
-    if (milestone.title.length > 54) title.classList.add("is-long-title");
-    authors.className = "timeline-authors";
-    authors.textContent = milestone.authors;
-    publication.className = "timeline-publication";
-    publication.textContent = milestone.publication || "";
-    summarySection.className = "timeline-card-section";
-    summaryLabel.className = "timeline-card-label";
-    summaryLabel.textContent = "Summary";
-    summary.className = "timeline-card-copy";
-    summary.textContent = milestone.summary;
-    summarySection.append(summaryLabel, summary);
-    relevanceSection.className = "timeline-card-section timeline-card-relevance";
-    relevanceLabel.className = "timeline-card-label";
-    relevanceLabel.textContent = "Relevance to Corrigibility";
-    relevance.className = "timeline-card-copy";
-    relevance.textContent = milestone.relevance;
-    relevanceSection.append(relevanceLabel, relevance);
-
-    const articleId = `timeline-card-${milestone.date}-${sameDateIndex}-${milestone.title.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
-    article.id = articleId;
-    marker.setAttribute("aria-controls", articleId);
-
-    article.append(title, authors);
-    if (milestone.publication) article.append(publication);
-    if (milestone.classification) {
-      const classification = document.createElement("p");
-      classification.className = "timeline-classification";
-      classification.textContent = milestone.classification;
-      article.append(classification);
-    }
-    article.append(summarySection, relevanceSection);
-    item.append(marker, label, year, article);
-    timelineTrack.append(item);
-
-    // The label box is a larger target for the same toggle as the marker.
-    label.addEventListener("click", () => marker.click());
-
-    marker.addEventListener("click", () => {
-      const willOpen = !item.classList.contains("is-open");
-      for (const openItem of timelineTrack.querySelectorAll(".timeline-milestone.is-open")) {
-        openItem.classList.remove("is-open");
-        openItem.querySelector(".timeline-marker")?.setAttribute("aria-expanded", "false");
-      }
-      item.classList.toggle("is-open", willOpen);
-      marker.setAttribute("aria-expanded", String(willOpen));
-    });
-
-    marker.addEventListener("keydown", event => {
-      if (event.key === "Escape") {
-        item.classList.remove("is-open");
-        marker.setAttribute("aria-expanded", "false");
-      }
-    });
-  }
-
-}
-

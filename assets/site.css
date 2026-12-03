@@ -383,7 +383,7 @@ h1 ins {
   --timeline-year-scale: 8rem;
   position: relative;
   width: 100%;
-  height: 154rem;
+  height: calc(2rem + var(--timeline-years) * var(--timeline-year-scale));  /* --timeline-years is set by timeline.js */
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -433,7 +433,7 @@ h1 ins {
 .timeline-label {
   position: absolute;
   z-index: 1;
-  top: calc(var(--timeline-date-index) * 2.8rem);
+  top: var(--timeline-label-shift, 0px);  /* set by timeline.js so labels don't overlap */
   left: 1.15rem;
   display: block;
   width: calc(100% - 1.5rem);
@@ -508,7 +508,7 @@ h1 ins {
 
 @media (min-width: 1120px) {
   .timeline-phase-legend { justify-content: center; margin-bottom: 2rem; }
-  .timeline-track { --timeline-year-scale: 7rem; width: min(100%, 60rem); height: 136rem; }
+  .timeline-track { --timeline-year-scale: 7rem; width: min(100%, 60rem); }
   .timeline-track::before { left: 11.5rem; }
   .timeline-axis span { left: 10.4rem; }
   .timeline-milestone { left: 11.5rem; width: calc(100% - 11.5rem); }
