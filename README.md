@@ -13,10 +13,12 @@ It is a static site with no build step and no dependencies, served by GitHub Pag
 | `atlas/start-contributing.html` | Start Contributing (unlisted) |
 | `atlas/timeline.html` | Redirect to `/atlas/`, kept for old links |
 | `fund/index.html` | Corrigibility Research Fund |
+| `404.html` | Not-found page (GitHub Pages serves it for missing paths, so its links are root-absolute) |
 | `assets/site.css` | The one stylesheet for every page |
 | `assets/timeline-data.js` | Timeline milestones (data only) |
 | `assets/timeline.js` | Timeline rendering |
-| `assets/images/` | Images |
+| `assets/images/` | Images (WebP, sized for display) |
+| `assets/favicon.svg` | Site icon |
 
 ## Local preview
 
