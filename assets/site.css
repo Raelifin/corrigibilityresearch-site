@@ -79,6 +79,7 @@ a:hover { color: var(--red); }
 :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 
 [id] { scroll-margin-top: 1rem; }
+[hidden] { display: none !important; }
 
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -348,14 +349,98 @@ h1 ins {
 }
 
 /* ==========================================================================
-   Atlas: research timeline (.wide on large screens)
+   Atlas: page, view switcher, milestone details, list view
+   ========================================================================== */
+
+.atlas-introduction { margin-top: 1.25rem; }
+.atlas-noscript { margin-top: 1.5rem; padding-left: 1rem; border-left: 2px solid var(--red); color: var(--soft); }
+
+/* View switcher: a row of joined buttons; the current view is filled. */
+.view-switch { display: flex; flex-wrap: wrap; margin-top: 2rem; }
+.view-switch button {
+  position: relative;
+  padding: .5rem .9rem;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.view-switch button + button { margin-left: -1.5px; }
+.view-switch button[aria-pressed="true"] { z-index: 1; background: var(--ink); color: var(--paper); }
+.view-switch button:not(:disabled):not([aria-pressed="true"]):hover { color: var(--red); }
+.view-switch button:focus-visible { z-index: 2; }
+.view-switch button:disabled { border-color: var(--rule); color: var(--soft); cursor: not-allowed; }
+.view-switch-note { letter-spacing: .02em; text-transform: none; }
+
+/* Milestone details: shared by list entries and timeline cards. These are
+   the compact (card) sizes; the list enlarges them below. */
+.milestone-title { margin: 0; font-size: 1.12rem; font-weight: 500; line-height: 1.25; letter-spacing: 0; }
+.milestone-title.is-long-title { font-size: .95rem; line-height: 1.2; }
+.milestone-title a { text-decoration-thickness: 1px; }
+.milestone-authors { margin-top: .5rem; color: var(--soft); font-size: .78rem; line-height: 1.4; }
+.milestone-publication {
+  margin-top: .18rem;
+  color: var(--soft);
+  font-family: var(--mono);
+  font-size: .58rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.milestone-tag {
+  display: inline-block;
+  margin-top: .65rem;
+  padding: .16rem .38rem;
+  border-left: 3px solid var(--red);
+  background: var(--tint);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: .55rem;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.milestone-section { margin-top: .9rem; }
+.milestone-relevance { padding-top: .8rem; border-top: 1px solid var(--rule); }
+.milestone-label {
+  margin-bottom: .35rem;
+  color: var(--soft);
+  font-family: var(--mono);
+  font-size: .58rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+.milestone-copy { font-size: .85rem; line-height: 1.5; }
+
+/* List view */
+.atlas-list { margin-top: 2rem; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.atlas-list:empty { border-top: 0; }  /* without JavaScript */
+.atlas-entry { display: grid; gap: .3rem; margin: 0; padding: 1.6rem 0; border-bottom: 1px solid var(--rule); }
+.atlas-entry-date { color: var(--soft); font-family: var(--mono); font-size: .72rem; }
+.atlas-entry .milestone-title { font-size: 1.3rem; }
+.atlas-entry .milestone-authors { margin-top: .35rem; font-size: .9rem; }
+.atlas-entry .milestone-publication { font-size: .62rem; }
+.atlas-entry .milestone-tag { font-size: .6rem; }
+.atlas-entry .milestone-section { margin-top: 1.1rem; }
+.atlas-entry .milestone-relevance { padding-top: 0; border-top: 0; }
+.atlas-entry .milestone-label { font-size: .62rem; }
+.atlas-entry .milestone-copy { font-size: .98rem; line-height: 1.6; }
+@media (min-width: 640px) {
+  .atlas-entry { grid-template-columns: 6.5rem 1fr; gap: 1.25rem; }
+  .atlas-entry-date { padding-top: .45rem; }
+}
+
+/* ==========================================================================
+   Atlas: timeline view (.wide on large screens)
    Base styles are the compact single-lane layout; the spread-out layout with
    label lanes and side cards only applies at the large breakpoint.
    ========================================================================== */
 
-.timeline-introduction { margin-top: 1.25rem; }
-.timeline-viewport { margin-top: 2.5rem; }
-.timeline-noscript { margin-top: 1.5rem; padding-left: 1rem; border-left: 2px solid var(--red); color: var(--soft); }
+.timeline-viewport { margin-top: 2rem; }
 
 
 .timeline-track {
@@ -448,43 +533,6 @@ h1 ins {
 .timeline-milestone:focus-within article,
 .timeline-milestone.is-open article { opacity: 1; pointer-events: auto; transform: translateY(0); }
 
-.timeline-milestone h3 { font-size: 1.12rem; line-height: 1.25; }
-.timeline-milestone h3.is-long-title { font-size: .95rem; line-height: 1.2; }
-.timeline-milestone h3 a { text-decoration-thickness: 1px; }
-.timeline-authors { margin-top: .5rem; color: var(--soft); font-size: .78rem; line-height: 1.4; }
-.timeline-publication {
-  margin-top: .18rem;
-  color: var(--soft);
-  font-family: var(--mono);
-  font-size: .58rem;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-}
-.timeline-classification {
-  display: inline-block;
-  margin-top: .65rem;
-  padding: .16rem .38rem;
-  border-left: 3px solid var(--red);
-  background: var(--tint);
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: .55rem;
-  letter-spacing: .035em;
-  text-transform: uppercase;
-}
-.timeline-card-section { margin-top: .9rem; }
-.timeline-card-relevance { padding-top: .8rem; border-top: 1px solid var(--rule); }
-.timeline-card-label {
-  margin-bottom: .35rem;
-  color: var(--soft);
-  font-family: var(--mono);
-  font-size: .58rem;
-  font-weight: 500;
-  letter-spacing: .06em;
-  line-height: 1.35;
-  text-transform: uppercase;
-}
-.timeline-card-copy { font-size: .85rem; line-height: 1.5; }
 
 @media (min-width: 1120px) {
   .timeline-track { --timeline-year-scale: 7rem; width: min(100%, 60rem); }
@@ -529,10 +577,10 @@ h1 ins {
   .timeline-milestone.is-open article { transform: translate(0, -50%); }
 }
 
-.timeline-more { margin-top: 3.5rem; }
-.timeline-more ul { display: grid; gap: .65rem; margin-top: 1.3rem; padding: 0; list-style: none; }
-.timeline-more li { margin: 0; }
-.timeline-more a { font-family: var(--mono); font-size: .72rem; }
+.atlas-more { margin-top: 3.5rem; }
+.atlas-more ul { display: grid; gap: .65rem; margin-top: 1.3rem; padding: 0; list-style: none; }
+.atlas-more li { margin: 0; }
+.atlas-more a { font-family: var(--mono); font-size: .72rem; }
 
 /* ==========================================================================
    Atlas: start contributing

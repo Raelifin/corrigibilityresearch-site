@@ -1,4 +1,4 @@
-// Research Atlas timeline data. Rendered by assets/timeline.js.
+// Research Atlas data: the milestones shown by every view (see assets/atlas.js).
 //
 // One entry per milestone, in chronological order. Fields:
 //   id              stable, human-readable, unique (author-year-short-title);
@@ -16,7 +16,7 @@
 //                   1 identifying the problem, 2 technical solutions,
 //                   3 identifying limitations, 4 general corrigibility
 
-const timelineMilestones = [
+const atlasMilestones = [
   {
     id: "omohundro-2008-basic-ai-drives",
     date: "2008-02",
@@ -40,7 +40,7 @@ const timelineMilestones = [
     phase: 1
   },
   {
-    id: "soares-2015-corrigibility",
+    id: "soares-2014-corrigibility",
     label: "Corrigibility (Soares et al.)",
     date: "2014-10",
     title: "Corrigibility",

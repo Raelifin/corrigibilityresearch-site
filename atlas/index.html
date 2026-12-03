@@ -29,18 +29,20 @@
     </header>
 
     <main>
-      <section class="research-timeline" id="timeline" aria-labelledby="timeline-heading">
-        <header class="timeline-head">
-          <h1 id="timeline-heading">Corrigibility Research Atlas</h1>
-          <p class="timeline-introduction">The technical concept of corrigibility was developed by <a href="https://intelligence.org/2014/10/18/new-report-corrigibility/">MIRI</a> in 2014, and in the years since, many researchers have touched on the same general idea, but often with importantly different perspectives. This page is an attempt to highlight the most influential work, and characterize some of the approaches that are being pursued.</p>
+      <section class="atlas" aria-labelledby="atlas-heading">
+        <header>
+          <h1 id="atlas-heading">Corrigibility Research Atlas</h1>
+          <p class="atlas-introduction">The technical concept of corrigibility was developed by <a href="https://intelligence.org/2014/10/18/new-report-corrigibility/">MIRI</a> in 2014, and in the years since, many researchers have touched on the same general idea, but often with importantly different perspectives. This page is an attempt to highlight the most influential work, and characterize some of the approaches that are being pursued.</p>
         </header>
-        <div class="timeline-viewport wide" data-timeline-viewport tabindex="0" aria-label="Chronological milestones in corrigibility research">
+        <div class="view-switch" data-view-switch></div>
+        <ol class="atlas-list" id="atlas-list" data-atlas-list aria-label="Corrigibility research, in date order"></ol>
+        <div class="timeline-viewport wide" id="atlas-timeline" data-timeline-viewport tabindex="0" aria-label="Timeline of corrigibility research" hidden>
           <ol class="timeline-track" data-timeline-track></ol>
         </div>
-        <noscript><p class="timeline-noscript">The interactive timeline needs JavaScript. The resources under “Continue Exploring” below collect much of the same work.</p></noscript>
+        <noscript><p class="atlas-noscript">The list and timeline of research need JavaScript. The resources under “Continue Exploring” below collect much of the same work.</p></noscript>
 
-        <section class="timeline-more" aria-labelledby="timeline-more-heading">
-          <h2 id="timeline-more-heading">Continue Exploring</h2>
+        <section class="atlas-more" aria-labelledby="atlas-more-heading">
+          <h2 id="atlas-more-heading">Continue Exploring</h2>
           <p>This atlas is deliberately selective rather than exhaustive. Its aim is to provide readers with an understanding of the motivations, central themes, and major lines of thought that have shaped corrigibility research, rather than to catalogue every contribution to the field.</p>
           <p>Corrigibility research remains largely pre-paradigmatic, with little consensus on its conceptual foundations or how its central problems should be formulated. In such a field, developing one's own framings and intuitions is an important part of engaging with the research itself.</p>
           <p>The hope is that this atlas provides enough intellectual footing for readers to engage with corrigibility on their own terms, question existing assumptions, and develop independent perspectives on the problem.</p>
@@ -57,7 +59,10 @@
 
     <footer>Created by <a href="https://arihantgadgade.com/">Arihant Gadgade</a> with help from Max Harms.</footer>
   </div>
-  <script src="../assets/timeline-data.js"></script>
-  <script src="../assets/timeline.js"></script>
+  <script src="../assets/atlas-data.js"></script>
+  <script src="../assets/atlas.js"></script>
+  <script src="../assets/atlas-list.js"></script>
+  <script src="../assets/atlas-timeline.js"></script>
+  <script src="../assets/atlas-graph.js"></script>
 </body>
 </html>
