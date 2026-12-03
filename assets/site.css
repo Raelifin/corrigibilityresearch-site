@@ -140,10 +140,27 @@ h4 { font-size: 1rem; font-weight: 500; line-height: 1.3; }
   text-transform: uppercase;
 }
 .masthead a { text-decoration: none; }
-.masthead .org,
 .masthead .brand,
 .masthead .atlas-title { color: var(--ink); font-weight: 500; }
 .masthead a:hover { color: var(--red); }
+
+/* Site-wide navigation. Add pages as <li> items; a grey diamond separates
+   neighbouring items. The current page (site name on the homepage, a nav
+   item elsewhere) is red plain text, not a link. */
+.masthead .brand[aria-current="page"],
+.site-nav [aria-current="page"] { color: var(--red); }
+.site-nav ul { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; letter-spacing: .06em; }
+.site-nav li { margin: 0; }
+.site-nav li + li::before {
+  content: "";
+  display: inline-block;
+  width: .3rem;
+  height: .3rem;
+  margin: 0 .85rem;
+  background: var(--soft);
+  transform: rotate(45deg);
+  vertical-align: .15em;
+}
 
 .atlas-nav {
   display: flex;
@@ -172,7 +189,7 @@ footer {
   line-height: 1.7;
 }
 
-/* ---------- definition block (fund page and atlas) ---------- */
+/* ---------- definition block (homepage and atlas) ---------- */
 
 .definition {
   padding-left: 1.25rem;
@@ -198,7 +215,7 @@ footer {
 }
 
 /* ==========================================================================
-   Fund homepage
+   Homepage and fund page
    ========================================================================== */
 
 /* The struck phrase wraps normally; the line is the text-decoration itself,
@@ -222,6 +239,21 @@ h1 ins {
 @keyframes appear { to { opacity: 1; } }
 
 .lede { margin-top: 2rem; font-size: 1.12rem; }
+.byline + .lede { margin-top: 1.5rem; }
+
+.byline {
+  margin-top: .6rem;
+  color: var(--soft);
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.byline a { text-decoration: none; }
+
+.lede + .definition { margin-top: 2.5rem; }
+
+.definition + .purpose { margin-top: 2.5rem; }
 
 .facts { margin: 3rem 0; border-top: 1px solid var(--rule); }
 .facts dt {
