@@ -1,16 +1,3 @@
-const atlasNavigation = [
-  ["overview", "index.html", "Overview"],
-  ["timeline", "timeline.html", "Timeline"],
-  ["contributing", "start-contributing.html", "Start Contributing"]
-];
-
-const atlasPage = document.body.dataset.atlasPage || "overview";
-const atlasMasthead = document.querySelector(".atlas-masthead");
-
-if (atlasMasthead) {
-  atlasMasthead.innerHTML = `<a class="brand" href="../">Corrigibility Research</a><a class="atlas-title" href="index.html">Corrigibility Research Atlas</a><nav class="atlas-nav" aria-label="Atlas pages">${atlasNavigation.map(([id, href, label]) => `<a href="${href}"${id === atlasPage ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav>`;
-}
-
 const inquiryVisual = document.querySelector("[data-inquiry-visual]");
 
 if (inquiryVisual) {

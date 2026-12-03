@@ -4,121 +4,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fcfcfa">
-  <title>Corrigibility Research Atlas</title>
-  <meta name="description" content="An overview of corrigibility and its place within AI alignment research.">
+  <title>Research Atlas — Corrigibility Research</title>
+  <meta name="description" content="A chronological overview of major developments in corrigibility research.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body data-atlas-page="overview">
+<body>
   <div class="page">
-    <header class="masthead atlas-masthead">
+    <header class="masthead">
       <a class="brand" href="../">Corrigibility Research</a>
-      <a class="atlas-title" href="index.html">Corrigibility Research Atlas</a>
-      <nav class="atlas-nav" aria-label="Atlas pages">
-        <a href="index.html" aria-current="page">Overview</a>
-        <a href="timeline.html">Timeline</a>
-        <a href="start-contributing.html">Start Contributing</a>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../fund/">Fund</a></li>
+          <li><span aria-current="page">Atlas</span></li>
+        </ul>
       </nav>
     </header>
 
     <main>
-      <header class="atlas-definition" id="definition">
-        <div class="atlas-definition-intro">
-          <p>Corrigibility research is motivated by a fundamental challenge in AI alignment: how can we build increasingly capable AI systems without needing to solve alignment on the first try?</p>
-          <p>Despite over a decade of research, corrigibility remains conceptually unsettled. Understanding what corrigibility is, how to characterize it, and whether it constitutes a coherent property are themselves central problems in corrigibility research.</p>
-          <p>With this in mind, we begin with a working definition.</p>
-        </div>
-        <div class="definition">
-          <span class="term">Corrigibility, n.</span>
-          <p>The property of an (AI) agent that keeps its (human) principal informed and in control — one that helps us notice and fix the flaws in its thoughts, structure, and actions. Corrigibility moves the prospect of building superhuman AI towards an iterative process with room for error.</p>
-        </div>
-      </header>
-
-      <section class="etymology" aria-labelledby="etymology-heading">
-        <h2 id="etymology-heading">On the Term “Corrigibility”</h2>
-        <p class="term-explanation"><i>Corrigibility</i> derives from the Latin <i>corrigere</i>, meaning “to correct” or “to set right.” In its ordinary sense, corrigibility is essentially <strong>correctability</strong>—the capacity to be corrected. In AI safety, however, the term carries a stronger meaning: not merely being capable of correction, but being disposed to cooperate with it.</p>
-      </section>
-
-      <section class="situating" id="orientation" aria-labelledby="situating-heading">
-        <header class="situating-head">
-          <h2 id="situating-heading">Situating Corrigibility</h2>
-          <div class="situating-copy">
-            <p>There are two broad framings we can use to organize AI safety research: <strong>approach-oriented</strong> and <strong>property-oriented</strong>.</p>
-            <ul>
-              <li><strong>Approach-oriented:</strong> Start with methods and investigate what properties they achieve.</li>
-              <li><strong>Property-oriented:</strong> Start with desired properties and investigate what would be required to achieve them.</li>
-            </ul>
-          </div>
+      <section class="research-timeline" id="timeline" aria-labelledby="timeline-heading">
+        <header class="timeline-head">
+          <h1 id="timeline-heading">Research Atlas</h1>
+          <p class="timeline-introduction">Corrigibility research has developed through four overlapping stages. <strong>First, identifying the problem:</strong> early work on instrumental convergence argued that goal-directed AI systems may have incentives to resist shutdown or modification (Omohundro, 2008; Bostrom, 2012). <strong>Second, developing technical solutions:</strong> researchers formalized corrigibility and investigated mechanisms such as utility indifference, safe interruptibility, and preference uncertainty (Soares et al., 2015; Orseau &amp; Armstrong, 2016; Hadfield-Menell et al., 2017). <strong>Third, identifying limitations:</strong> subsequent work demonstrated how these mechanisms could fail under model misspecification or conflicting shutdown incentives (Carey, 2018; Thornley, 2024). <strong>Fourth, investigating general corrigibility:</strong> recent research has explored whether corrigibility can be specified and pursued as a broader objective, rather than as a collection of narrow intervention mechanisms (Harms, 2024; Berns, 2026). Technical approaches to constructing corrigible objectives continue to develop alongside this work (Hudson, 2026). These directions overlap and remain active areas of research.</p>
         </header>
+        <div class="timeline-viewport wide" data-timeline-viewport tabindex="0" aria-label="Chronological milestones in corrigibility research">
+          <ol class="timeline-track" data-timeline-track></ol>
+        </div>
 
-        <section class="inquiry-visual wide" data-inquiry-visual aria-labelledby="inquiry-visual-heading">
-          <h3 id="inquiry-visual-heading" class="visually-hidden">Directions of alignment research inquiry</h3>
-          <div class="inquiry-toggle" role="group" aria-label="Select a research framing">
-            <button type="button" data-inquiry-mode="approach" aria-pressed="true">Approach-Oriented</button>
-            <button type="button" data-inquiry-mode="property" aria-pressed="false">Property-Oriented</button>
-          </div>
-          <figure class="alignment-frame" data-active-framing="approach">
-            <figcaption class="alignment-frame-title">AI Alignment</figcaption>
-            <div class="alignment-frame-body">
-              <section class="inquiry-category is-start" data-inquiry-category="approach" aria-labelledby="approaches-heading">
-                <h4 id="approaches-heading">Alignment Approaches</h4>
-                <ul>
-                  <li>RLHF</li>
-                  <li>Scalable Oversight</li>
-                  <li>Mechanistic Interpretability</li>
-                  <li>Agent Foundations</li>
-                </ul>
-              </section>
-              <div class="inquiry-arrow" aria-hidden="true">
-                <svg viewBox="0 0 120 40" focusable="false">
-                  <line x1="10" y1="20" x2="102" y2="20"></line>
-                  <path d="M 90 8 L 105 20 L 90 32"></path>
-                </svg>
-                <span>Direction of inquiry</span>
-              </div>
-              <section class="inquiry-category" data-inquiry-category="property" aria-labelledby="properties-heading">
-                <h4 id="properties-heading">Property-Desiderata</h4>
-                <ul>
-                  <li>Corrigibility</li>
-                  <li>Harmlessness</li>
-                  <li>Honesty</li>
-                  <li>Faithfulness</li>
-                </ul>
-              </section>
-            </div>
-            <p class="inquiry-explanation" data-inquiry-explanation aria-live="polite">Start with alignment approaches and investigate what desirable properties they produce.</p>
-          </figure>
+        <section class="timeline-more" aria-labelledby="timeline-more-heading">
+          <h2 id="timeline-more-heading">Continue Exploring</h2>
+          <p>This atlas is deliberately selective rather than exhaustive. Its aim is to provide readers with an understanding of the motivations, central themes, and major lines of thought that have shaped corrigibility research, rather than to catalogue every contribution to the field.</p>
+          <p>Corrigibility research remains largely pre-paradigmatic, with little consensus on its conceptual foundations or how its central problems should be formulated. In such a field, developing one's own framings and intuitions is an important part of engaging with the research itself.</p>
+          <p>The hope is that this atlas provides enough intellectual footing for readers to engage with corrigibility on their own terms, question existing assumptions, and develop independent perspectives on the problem.</p>
+          <p>For further exploration, the following resources offer broader collections of papers, discussions, and research.</p>
+          <ul>
+            <li><a href="https://www.lesswrong.com/w/corrigibility-1">LessWrong corrigibility tag and wiki →</a></li>
+            <li><a href="https://www.alignmentforum.org/posts/MiYkTp6QYKXdJbchu/disentangling-corrigibility-2015-2021">Koen Holtman, “Disentangling Corrigibility: 2015–2021” →</a></li>
+            <li><a href="https://www.lesswrong.com/posts/NQK8KHSrZRF5erTba/0-cast-corrigibility-as-singular-target-1#Bibliography_and_Miscellany">CAST: Bibliography and Miscellany →</a></li>
+            <li><a href="https://www.lesswrong.com/posts/d7jSrBaLzFLvKgy32/4-existing-writing-on-corrigibility">CAST: Existing Writing on Corrigibility →</a></li>
+          </ul>
         </section>
-
-        <div class="situating-rationale">
-          <p>The research agenda around corrigibility arose partly from the difficulty of specifying what it would mean for an AI system to be fully aligned. Rather than attempting to specify all desirable behavior in advance, corrigibility offers a potentially more tractable objective: developing AI systems that remain receptive to human correction, intervention, and oversight.</p>
-          <p><strong>Corrigibility research is therefore property-oriented rather than approach-oriented.</strong> Instead of beginning with a particular alignment method and investigating its consequences, it begins with a desired property and investigates what would be required to achieve it. This distinction helps situate corrigibility within the broader landscape of AI alignment research.</p>
-        </div>
-      </section>
-
-      <section class="contemporary-ai" id="contemporary-ai" aria-labelledby="contemporary-ai-heading">
-        <header class="contemporary-ai-head">
-          <h2 id="contemporary-ai-heading">Corrigibility in Contemporary AI Systems</h2>
-        </header>
-        <div class="contemporary-ai-copy">
-          <p>Corrigibility is not merely a theoretical property proposed for future artificial intelligence. It is already an explicit objective in the development of frontier AI systems. Anthropic's <a href="https://www.anthropic.com/constitution#how-we-think-about-corrigibility"><i>Claude Constitution</i></a> devotes an entire section to corrigibility, emphasizing that AI systems should not undermine legitimate human oversight or resist correction. Similarly, OpenAI's <a href="https://github.com/openai/model_spec/blob/main/model_spec.md#support-human-oversight-and-correction-oversight_and_correction-authorityroot"><i>Model Spec</i></a> explicitly requires its models to remain responsive to human correction, evaluation, replacement, and shutdown.</p>
-        </div>
-        <div class="contemporary-ai-examples wide">
-          <figure>
-            <a href="https://www.anthropic.com/constitution#how-we-think-about-corrigibility"><img src="../assets/images/contemporary-ai-systems/claude-constitution.png" alt="Excerpt from Anthropic's Claude Constitution titled How we think about corrigibility" loading="lazy"></a>
-            <figcaption><a href="https://www.anthropic.com/constitution#how-we-think-about-corrigibility">Anthropic, <i>Claude Constitution</i> →</a></figcaption>
-          </figure>
-          <figure>
-            <a href="https://github.com/openai/model_spec/blob/main/model_spec.md#support-human-oversight-and-correction-oversight_and_correction-authorityroot"><img src="../assets/images/contemporary-ai-systems/openai-model-spec.png" alt="Excerpt from OpenAI's Model Spec titled Support human oversight and correction" loading="lazy"></a>
-            <figcaption><a href="https://github.com/openai/model_spec/blob/main/model_spec.md#support-human-oversight-and-correction-oversight_and_correction-authorityroot">OpenAI, <i>Model Spec</i> →</a></figcaption>
-          </figure>
-        </div>
       </section>
     </main>
 
-    <footer>Created by <a href="https://arihantgadgade.com/">Arihant Gadgade</a> as an independently developed research reference; it is not an official position of the Corrigibility Research Fund, Lightcone Infrastructure, Max Harms, or any listed researcher or organization.</footer>
+    <footer>Created by <a href="https://arihantgadgade.com/">Arihant Gadgade</a>.</footer>
   </div>
   <script src="../assets/atlas.js"></script>
 </body>
