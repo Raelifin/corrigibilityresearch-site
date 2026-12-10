@@ -35,16 +35,72 @@
       <h1>Start Contributing</h1>
       <div class="contributing-introduction">
         <p>Corrigibility research remains a largely pre-paradigmatic field. Its foundational questions remain unresolved, and there is no consensus on precisely what a solution should look like. Progress may therefore come from conceptual insights, mathematical frameworks, empirical investigations, or combinations of these approaches.</p>
-        <p>This page organizes opportunities to contribute along two dimensions. The first distinguishes between defining corrigibility, instantiating it in AI systems, and verifying that it has been achieved. The second considers how machine learning, mathematics, philosophy, and interdisciplinary research can contribute across those stages.</p>
-        <p>These distinctions are intended as orienting tools rather than rigid boundaries. Research often spans multiple stages and methodologies, and difficulties encountered in one area can reshape the assumptions and questions pursued in another.</p>
+        <p>For a newcomer, the challenge is not only finding an open question, but understanding how that question relates to the wider alignment problem. This page moves from that broader context to the structure of corrigibility research, and finally to the different ways an individual researcher might contribute.</p>
       </div>
     </header>
+
+    <section class="contributing-section research-orientations" aria-labelledby="research-orientations-heading">
+      <header class="contributing-section-head">
+        <h2 id="research-orientations-heading">Situating Corrigibility Research</h2>
+        <p>Before considering how to contribute to corrigibility research, it is useful to understand how it fits within the broader AI safety landscape.</p>
+        <p>AI safety research is often discussed in terms of particular approaches, such as scalable oversight, mechanistic interpretability, and reinforcement learning from human feedback. However, research can also be oriented around the properties we want AI systems to possess.</p>
+        <p>This gives rise to two directions of inquiry:</p>
+        <ul>
+          <li><strong>Approach-oriented:</strong> Start with an alignment approach and investigate what desirable properties it can produce.</li>
+          <li><strong>Property-oriented:</strong> Start with a desirable property and investigate what approaches can produce it.</li>
+        </ul>
+      </header>
+
+      <section class="inquiry-visual" data-inquiry-visual aria-labelledby="inquiry-visual-heading">
+        <h3 id="inquiry-visual-heading" class="visually-hidden">Directions of alignment research inquiry</h3>
+        <div class="inquiry-toggle" role="group" aria-label="Select a research orientation">
+          <button type="button" data-inquiry-mode="approach" aria-pressed="false">Approach-Oriented</button>
+          <button type="button" data-inquiry-mode="property" aria-pressed="true">Property-Oriented</button>
+        </div>
+        <figure class="alignment-frame" data-active-framing="property">
+          <figcaption class="alignment-frame-title">AI Alignment</figcaption>
+          <div class="alignment-frame-body">
+            <section class="inquiry-category" data-inquiry-category="approach" aria-labelledby="approaches-heading">
+              <h4 id="approaches-heading">Alignment Approaches</h4>
+              <ul>
+                <li>RLHF</li>
+                <li>Scalable Oversight</li>
+                <li>Mechanistic Interpretability</li>
+                <li>Agent Foundations</li>
+              </ul>
+            </section>
+            <div class="inquiry-arrow" aria-hidden="true">
+              <svg viewBox="0 0 120 40" focusable="false">
+                <line x1="10" y1="20" x2="102" y2="20"></line>
+                <path d="M 90 8 L 105 20 L 90 32"></path>
+              </svg>
+              <span>Direction of inquiry</span>
+            </div>
+            <section class="inquiry-category is-start" data-inquiry-category="property" aria-labelledby="properties-heading">
+              <h4 id="properties-heading">Desirable Properties</h4>
+              <ul>
+                <li>Corrigibility</li>
+                <li>Harmlessness</li>
+                <li>Honesty</li>
+                <li>Faithfulness</li>
+              </ul>
+            </section>
+          </div>
+          <p class="inquiry-explanation" data-inquiry-explanation aria-live="polite">Start with a desirable property and investigate what approaches can produce it.</p>
+        </figure>
+      </section>
+
+      <div class="orientation-context">
+        <p>An important distinction for prospective contributors is that <strong>corrigibility research is property-oriented.</strong> Rather than committing to a particular alignment approach, it takes corrigibility as the object of inquiry, leaving open the question of which approaches might achieve it.</p>
+        <p>This orientation naturally gives rise to three fundamental research questions: What exactly is the property we want? How can we instantiate it in an AI system? And how can we establish that it has been achieved?</p>
+      </div>
+    </section>
 
     <section class="contributing-section research-structure" aria-labelledby="research-structure-heading">
       <header class="contributing-section-head">
         <div>
           <h2 id="research-structure-heading">The Structure of Corrigibility Research</h2>
-          <p>At a high level, corrigibility research can be decomposed into three stages:</p>
+          <p>Following the property-oriented inquiry, corrigibility research can be decomposed into three closely related stages:</p>
         </div>
       </header>
       <ol class="research-stages">
@@ -79,7 +135,7 @@
       <header class="contributing-section-head">
         <div>
           <h2 id="ways-heading">Ways to Contribute</h2>
-          <p>Corrigibility research remains open to a wide variety of approaches. Depending on your background and interests, there are different ways to engage with the problem.</p>
+          <p>The stages describe the structure of the research problem. How an individual contributes within them depends on their background, skills, and interests.</p>
         </div>
       </header>
       <div class="contribution-paths">
@@ -101,48 +157,48 @@
           <p>These approaches need not be pursued independently. Conceptual insights can motivate mathematical formulations, theoretical work can inform empirical investigations, and empirical findings can challenge or refine our theoretical understanding.</p>
         </article>
       </div>
+    </section>
 
-      <section class="contribution-matrix" aria-labelledby="contribution-matrix-heading">
-        <header>
-          <h3 id="contribution-matrix-heading">Research Contribution Matrix</h3>
-          <p>Examples of how different methodologies can contribute across the three stages.</p>
-        </header>
-        <figure class="matrix-figure wide">
-          <div class="contribution-matrix-scroll" tabindex="0" role="region" aria-label="Research contribution matrix; scroll horizontally on smaller screens">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col"><span class="visually-hidden">Methodology</span></th>
-                  <th scope="col"><span>01</span>Definition</th>
-                  <th scope="col"><span>02</span>Instantiation</th>
-                  <th scope="col"><span>03</span>Verification</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Machine Learning</th>
-                  <td>Empirical exploration of concepts</td>
-                  <td>Training methods and architectures</td>
-                  <td>Evaluations and interpretability</td>
-                </tr>
-                <tr>
-                  <th scope="row">Mathematics</th>
-                  <td>Formal definitions</td>
-                  <td>Mathematical constructions</td>
-                  <td>Proofs and guarantees</td>
-                </tr>
-                <tr>
-                  <th scope="row">Philosophy</th>
-                  <td>Conceptual clarification</td>
-                  <td>Analysis of proposed mechanisms</td>
-                  <td>Counterexamples and critique</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <figcaption>Illustrative, not exhaustive. Research can span multiple stages and methodologies.</figcaption>
-        </figure>
-      </section>
+    <section class="contributing-section contribution-matrix" aria-labelledby="contribution-matrix-heading">
+      <header class="contributing-section-head">
+        <h2 id="contribution-matrix-heading">Research Contribution Matrix</h2>
+        <p>The stages and methodologies can be combined in many ways. The matrix below illustrates some possible points of entry.</p>
+      </header>
+      <figure class="matrix-figure wide">
+        <div class="contribution-matrix-scroll" tabindex="0" role="region" aria-label="Research contribution matrix; scroll horizontally on smaller screens">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">Methodology</span></th>
+                <th scope="col"><span>01</span>Definition</th>
+                <th scope="col"><span>02</span>Instantiation</th>
+                <th scope="col"><span>03</span>Verification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Machine Learning</th>
+                <td>Empirical exploration of concepts</td>
+                <td>Training methods and architectures</td>
+                <td>Evaluations and interpretability</td>
+              </tr>
+              <tr>
+                <th scope="row">Mathematics</th>
+                <td>Formal definitions</td>
+                <td>Mathematical constructions</td>
+                <td>Proofs and guarantees</td>
+              </tr>
+              <tr>
+                <th scope="row">Philosophy</th>
+                <td>Conceptual clarification</td>
+                <td>Analysis of proposed mechanisms</td>
+                <td>Counterexamples and critique</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption>Illustrative, not exhaustive. Research can span multiple stages and methodologies.</figcaption>
+      </figure>
     </section>
 
   </main>
@@ -150,5 +206,6 @@
   <footer>Created by <a href="https://arihantgadgade.com/">Arihant Gadgade</a>.</footer>
 
 </div>
+<script src="../assets/contribute.js"></script>
 </body>
 </html>
